@@ -1,0 +1,3102 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 JAMB UTME CBT Replica & Study Suite | KB's JAMB Services × PrintKay's Tech</title>
+  
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: {
+              950: '#050505',
+              900: '#0A0A0C',
+              850: '#101114',
+              800: '#16181D',
+              700: '#22252D'
+            },
+            emerald: {
+              450: '#10B981',
+            },
+            gold: {
+              450: '#F59E0B',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@0.294.0/dist/umd/lucide.min.js"></script>
+  <!-- Chart.js for Student & Admin Analytics -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <!-- html2canvas for Official Result Slip Download -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <style>
+    :root {
+      --bg-primary: #050505;
+      --bg-surface: rgba(18, 20, 26, 0.78);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: #F3F4F6;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Obsidian Glassmorphism */
+    .glass-card {
+      background: linear-gradient(145deg, rgba(20, 22, 29, 0.85), rgba(11, 12, 16, 0.92));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 12px 36px -8px rgba(0, 0, 0, 0.65);
+    }
+
+    .glass-nav {
+      background: rgba(8, 9, 12, 0.86);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Authentic JAMB CBT Light Paper Hall Theme Override */
+    .cbt-paper-mode {
+      background-color: #F1F5F9 !important;
+      color: #0F172A !important;
+    }
+    .cbt-paper-mode .cbt-surface {
+      background: #FFFFFF !important;
+      color: #0F172A !important;
+      border-color: #CBD5E1 !important;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06) !important;
+    }
+    .cbt-paper-mode .cbt-muted {
+      color: #475569 !important;
+    }
+    .cbt-paper-mode .cbt-option {
+      background: #F8FAFC !important;
+      border-color: #CBD5E1 !important;
+      color: #0F172A !important;
+    }
+    .cbt-paper-mode .cbt-option:hover {
+      background: #ECFDF5 !important;
+      border-color: #10B981 !important;
+    }
+    .cbt-paper-mode .cbt-option-selected {
+      background: #D1FAE5 !important;
+      border-color: #059669 !important;
+      color: #064E3B !important;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(15, 17, 21, 0.6);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(16, 185, 129, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(16, 185, 129, 0.65);
+    }
+
+    /* Subtle Pulse for Timer Critical State */
+    @keyframes urgentPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.75; transform: scale(1.03); }
+    }
+    .timer-urgent {
+      animation: urgentPulse 1s infinite ease-in-out;
+    }
+
+    /* Keyboard keycap styling */
+    .kbd-key {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 1.55rem;
+      height: 1.55rem;
+      padding: 0 0.35rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      border-radius: 0.375rem;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.5);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-emerald-500/30 selection:text-emerald-200">
+
+  <!-- TOAST NOTIFICATION SYSTEM -->
+  <div id="toast-container" class="fixed top-4 right-4 z-[100] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- TOP NAVIGATION BAR (Hidden during active full CBT exam for strict focus) -->
+  <header id="main-navbar" class="glass-nav sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand Identity -->
+        <div class="flex items-center gap-3 cursor-pointer" onclick="navigateTo('dashboard')">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-700 flex items-center justify-center shadow-lg shadow-emerald-500/20 border border-emerald-400/30">
+            <i data-lucide="graduation-cap" class="w-6 h-6 text-white"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-extrabold text-base sm:text-lg tracking-tight text-white">UTME <span class="text-emerald-400">2027</span> CBT</span>
+              <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-500/15 text-amber-400 border border-amber-500/30">KB's JAMB Services</span>
+            </div>
+            <p class="text-[11px] text-gray-400 leading-none">Engineered by <span class="text-emerald-400 font-medium">PrintKay's Tech</span></p>
+          </div>
+        </div>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-1.5">
+          <button onclick="navigateTo('dashboard')" data-nav="dashboard" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-medium transition flex items-center gap-2 text-emerald-400 bg-emerald-500/10 border border-emerald-500/20">
+            <i data-lucide="layout-dashboard" class="w-4 h-4"></i> Dashboard
+          </button>
+          <button onclick="navigateTo('exam-setup')" data-nav="exam-setup" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 transition flex items-center gap-2">
+            <i data-lucide="monitor-check" class="w-4 h-4 text-emerald-400"></i> Take CBT Exam
+          </button>
+          <button onclick="navigateTo('drill-setup')" data-nav="drill-setup" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 transition flex items-center gap-2">
+            <i data-lucide="zap" class="w-4 h-4 text-amber-400"></i> 20-Q Drills
+          </button>
+          <button onclick="navigateTo('study-hub')" data-nav="study-hub" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 transition flex items-center gap-2">
+            <i data-lucide="book-open" class="w-4 h-4 text-sky-400"></i> Syllabus & Kay AI
+          </button>
+          <a href="questions.html" class="px-3.5 py-2 rounded-xl text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 transition flex items-center gap-2">Question Bank</a>
+          <button onclick="openAdminGate()" data-nav="admin" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 transition flex items-center gap-2">
+            <i data-lucide="shield-check" class="w-4 h-4 text-purple-400"></i> Admin
+          </button>
+        </nav>
+
+        <!-- Candidate Profile Pill & Mobile Menu Trigger -->
+        <div class="flex items-center gap-2.5">
+          <a href="https://www.tiktok.com/@printkaysdigitalenterprise" target="_blank" rel="noopener" class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 border border-white/15 text-xs font-semibold text-white hover:bg-white/10">▶ Follow on TikTok</a>
+          <button onclick="toggleKayDrawer(true)" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-emerald-600/20 to-teal-600/20 border border-emerald-500/30 text-emerald-300 text-xs font-semibold hover:border-emerald-400 transition">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+            Ask Kay AI
+          </button>
+
+          <button onclick="navigateTo('profile')" class="flex items-center gap-2.5 pl-1.5 pr-3 py-1 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 transition">
+            <img id="nav-passport-img" src="https://placehold.co/80x80/10B981/FFFFFF?text=UTME" alt="Candidate" class="w-8 h-8 rounded-full object-cover border border-emerald-400/50" />
+            <div class="text-left hidden sm:block">
+              <p id="nav-user-name" class="text-xs font-semibold text-white leading-tight max-w-[110px] truncate">Candidate</p>
+              <p id="nav-user-reg" class="text-[10px] font-mono text-emerald-400 leading-tight">2027901482KB</p>
+            </div>
+          </button>
+
+          <button onclick="logout()" title="Log out" class="p-2 rounded-xl bg-white/5 border border-white/10 text-gray-300 hover:text-rose-300"><i data-lucide="log-out" class="w-5 h-5"></i></button>
+          <button onclick="toggleMobileNav()" class="lg:hidden p-2 rounded-xl bg-white/5 border border-white/10 text-gray-300 hover:text-white">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Slide-down Menu -->
+    <div id="mobile-nav-menu" class="hidden lg:hidden border-t border-white/10 bg-obsidian-900/95 px-4 py-3 space-y-1.5">
+      <button onclick="navigateTo('dashboard'); toggleMobileNav()" class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium text-gray-200 hover:bg-white/5 flex items-center gap-2.5">
+        <i data-lucide="layout-dashboard" class="w-4 h-4 text-emerald-400"></i> Candidate Dashboard
+      </button>
+      <button onclick="navigateTo('exam-setup'); toggleMobileNav()" class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium text-gray-200 hover:bg-white/5 flex items-center gap-2.5">
+        <i data-lucide="monitor-check" class="w-4 h-4 text-emerald-400"></i> Take Full CBT Exam (400 Marks)
+      </button>
+      <button onclick="navigateTo('drill-setup'); toggleMobileNav()" class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium text-gray-200 hover:bg-white/5 flex items-center gap-2.5">
+        <i data-lucide="zap" class="w-4 h-4 text-amber-400"></i> Rapid Drills (20 Questions)
+      </button>
+      <a href="questions.html" class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium text-gray-200 hover:bg-white/5 flex items-center gap-2.5">Question Bank</a>
+      <button onclick="navigateTo('study-hub'); toggleMobileNav()" class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium text-gray-200 hover:bg-white/5 flex items-center gap-2.5">
+        <i data-lucide="book-open" class="w-4 h-4 text-sky-400"></i> 2027 Syllabus & Kay AI Tutor
+      </button>
+      <button onclick="navigateTo('profile'); toggleMobileNav()" class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium text-gray-200 hover:bg-white/5 flex items-center gap-2.5">
+        <i data-lucide="user-check" class="w-4 h-4 text-teal-400"></i> Profile & Passport Upload
+      </button>
+      <button onclick="openAdminGate(); toggleMobileNav()" class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium text-gray-200 hover:bg-white/5 flex items-center gap-2.5">
+        <i data-lucide="shield-check" class="w-4 h-4 text-purple-400"></i> Admin Command Center
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT VIEWPORT -->
+  <main class="flex-1 w-full">
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 1: CANDIDATE DASHBOARD                                           -->
+    <!-- ===================================================================== -->
+    <section id="view-dashboard" class="view-section max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+      <div id="utme-dates" class="glass-card rounded-3xl p-5 sm:p-6"></div>
+      <!-- Hero Banner with Passport & Quick Actions -->
+      <div class="glass-card rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+        <div class="absolute -right-16 -top-16 w-72 h-72 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -left-16 -bottom-16 w-72 h-72 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        
+        <div class="relative flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="flex flex-col sm:flex-row items-start sm:items-center gap-5">
+            <!-- Official JAMB Style Passport Frame -->
+            <div class="relative group cursor-pointer" onclick="navigateTo('profile')">
+              <div class="w-24 h-28 rounded-2xl overflow-hidden border-2 border-emerald-500/50 bg-obsidian-800 shadow-xl">
+                <img id="dash-passport-img" src="https://placehold.co/160x190/10B981/FFFFFF?text=PASSPORT" alt="Candidate Passport" class="w-full h-full object-cover" />
+              </div>
+              <span class="absolute -bottom-2 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-md bg-emerald-600 text-[10px] font-bold text-white whitespace-nowrap shadow">
+                Update Photo
+              </span>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 text-xs font-semibold">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> 2027 UTME Candidate Portal
+              </div>
+              <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+                Welcome back, <span id="dash-user-name" class="text-emerald-400">Candidate</span>
+              </h1>
+              <p class="text-sm text-gray-400">
+                Target Course: <span id="dash-user-course" class="text-white font-semibold">Not selected</span> • Email: <span id="dash-user-reg" class="font-mono text-amber-400">2027901482KB</span>
+              </p>
+              <div id="dash-subject-pills" class="flex flex-wrap gap-1.5 pt-1">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3">
+            <button onclick="navigateTo('exam-setup')" class="px-5 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-obsidian-950 font-bold text-sm shadow-lg shadow-emerald-500/25 transition flex items-center justify-center gap-2">
+              <i data-lucide="play-circle" class="w-5 h-5"></i> Start 400-Mark CBT Exam
+            </button>
+            <button onclick="navigateTo('drill-setup')" class="px-5 py-3.5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 text-white font-semibold text-sm transition flex items-center justify-center gap-2">
+              <i data-lucide="zap" class="w-4 h-4 text-amber-400"></i> 20-Question Drill
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI Metric Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="glass-card rounded-2xl p-5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-medium text-gray-400 uppercase tracking-wider">Highest UTME Score</span>
+            <div class="p-2 rounded-xl bg-emerald-500/10 text-emerald-400"><i data-lucide="trophy" class="w-4 h-4"></i></div>
+          </div>
+          <div class="mt-3 flex items-baseline gap-2">
+            <span id="stat-highest-score" class="text-3xl font-extrabold text-white font-mono">0</span>
+            <span class="text-sm text-gray-400 font-mono">/ 400</span>
+          </div>
+          <p id="stat-highest-status" class="text-xs text-emerald-400 mt-1">Ready for your first mock exam</p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-medium text-gray-400 uppercase tracking-wider">Average Aggregate</span>
+            <div class="p-2 rounded-xl bg-amber-500/10 text-amber-400"><i data-lucide="bar-chart-3" class="w-4 h-4"></i></div>
+          </div>
+          <div class="mt-3 flex items-baseline gap-2">
+            <span id="stat-avg-score" class="text-3xl font-extrabold text-white font-mono">0</span>
+            <span class="text-sm text-gray-400 font-mono">/ 400</span>
+          </div>
+          <p class="text-xs text-gray-400 mt-1">Cut-off benchmark: <span class="text-amber-400 font-semibold">200+</span></p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-medium text-gray-400 uppercase tracking-wider">Sessions Completed</span>
+            <div class="p-2 rounded-xl bg-sky-500/10 text-sky-400"><i data-lucide="check-circle-2" class="w-4 h-4"></i></div>
+          </div>
+          <div class="mt-3 flex items-baseline gap-2">
+            <span id="stat-total-sessions" class="text-3xl font-extrabold text-white font-mono">0</span>
+            <span class="text-sm text-gray-400">Exams & Drills</span>
+          </div>
+          <p class="text-xs text-sky-400 mt-1">Consistent practice builds speed</p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-medium text-gray-400 uppercase tracking-wider">AI Tutor Status</span>
+            <div class="p-2 rounded-xl bg-purple-500/10 text-purple-400"><i data-lucide="bot" class="w-4 h-4"></i></div>
+          </div>
+          <div class="mt-3 flex items-center gap-2">
+            <span class="text-xl font-extrabold text-white">Kay AI</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-400">ONLINE</span>
+          </div>
+          <button onclick="toggleKayDrawer(true)" class="text-xs text-purple-300 hover:text-purple-200 underline mt-1.5 inline-block">
+            Launch Interactive Study Chat →
+          </button>
+        </div>
+      </div>
+
+      <!-- Analytics Chart & Recent Exam History -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="glass-card rounded-3xl p-6 lg:col-span-2">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h2 class="text-lg font-bold text-white">Subject Mastery Breakdown</h2>
+              <p class="text-xs text-gray-400">Percentage accuracy across your 4 UTME subjects</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-white/5 text-xs font-mono text-gray-300">2027 Syllabus</span>
+          </div>
+          <div class="h-64 w-full">
+            <canvas id="subjectChart"></canvas>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-3xl p-6 flex flex-col">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="text-lg font-bold text-white">Recent CBT Records</h2>
+            <span class="text-xs text-emerald-400 font-medium">History</span>
+          </div>
+          <div id="dash-history-list" class="flex-1 space-y-3 overflow-y-auto max-h-64 pr-1">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 2: FULL UTME CBT EXAM CONFIGURATION                              -->
+    <!-- ===================================================================== -->
+    <section id="view-exam-setup" class="view-section hidden max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+      <div class="glass-card rounded-3xl p-6 sm:p-8 space-y-6">
+        <div class="border-b border-white/10 pb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Official UTME Simulation Engine</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Configure Your 2027 CBT Exam</h2>
+            <p class="text-sm text-gray-400 mt-1">Use of English (60 Qs) + 3 Elective Subjects (40 Qs each) = 180 Questions graded over 400 Marks.</p>
+          </div>
+          <div class="px-3.5 py-2 rounded-2xl bg-amber-500/10 border border-amber-500/25 text-amber-300 text-xs font-medium">
+            <i data-lucide="keyboard" class="w-4 h-4 inline mr-1"></i> 8-Key CBT Shortcuts Active
+          </div>
+        </div>
+
+        <!-- Step 1: Nigerian University Course Auto-Mapper -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="space-y-2">
+            <label class="block text-xs font-bold uppercase tracking-wider text-gray-300">1. Select University Course (Auto-Maps Subjects)</label>
+            <select id="exam-course-select" onchange="handleCourseChange(this.value, 'exam')" class="w-full px-4 py-3 rounded-xl bg-obsidian-800 border border-white/15 text-white text-sm focus:outline-none focus:border-emerald-500">
+              <!-- Populated dynamically -->
+            </select>
+            <p id="exam-course-note" class="text-xs text-gray-400">Automatically assigns the approved JAMB brochure subject combination.</p>
+          </div>
+
+          <div class="space-y-2">
+            <label class="block text-xs font-bold uppercase tracking-wider text-gray-300">2. Select Difficulty Calibration</label>
+            <div class="grid grid-cols-3 gap-2.5" id="exam-difficulty-group">
+              <button type="button" onclick="setDifficulty('exam', 'easy')" data-diff="easy" class="diff-btn-exam py-3 px-3 rounded-xl border border-white/15 bg-obsidian-800 text-xs font-bold text-gray-300 hover:border-emerald-400 transition">
+                Easy<br><span class="text-[10px] font-normal text-gray-400">Foundational</span>
+              </button>
+              <button type="button" onclick="setDifficulty('exam', 'intermediate')" data-diff="intermediate" class="diff-btn-exam py-3 px-3 rounded-xl border-2 border-emerald-500 bg-emerald-500/15 text-xs font-bold text-emerald-300 transition">
+                Intermediate<br><span class="text-[10px] font-normal text-emerald-200/70">Standard UTME</span>
+              </button>
+              <button type="button" onclick="setDifficulty('exam', 'hard')" data-diff="hard" class="diff-btn-exam py-3 px-3 rounded-xl border border-white/15 bg-obsidian-800 text-xs font-bold text-gray-300 hover:border-amber-400 transition">
+                Hard<br><span class="text-[10px] font-normal text-gray-400">Distinction 320+</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2: 4 Subject Combination Slots -->
+        <div class="space-y-3">
+          <label class="block text-xs font-bold uppercase tracking-wider text-gray-300">3. Verify 4 UTME Subject Combination</label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30">
+              <span class="text-[10px] font-bold uppercase text-emerald-400">Subject 1 (Compulsory)</span>
+              <p class="text-sm font-bold text-white mt-1">Use of English</p>
+              <p class="text-xs text-gray-400 mt-0.5">60 Questions • 100 Marks</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-obsidian-800 border border-white/15">
+              <span class="text-[10px] font-bold uppercase text-gray-400">Elective Subject 2</span>
+              <select id="exam-sub-2" class="w-full mt-1 bg-obsidian-900 border border-white/10 rounded-lg px-2.5 py-1.5 text-sm font-semibold text-white focus:outline-none focus:border-emerald-500"></select>
+              <p class="text-xs text-gray-400 mt-1">40 Questions • 100 Marks</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-obsidian-800 border border-white/15">
+              <span class="text-[10px] font-bold uppercase text-gray-400">Elective Subject 3</span>
+              <select id="exam-sub-3" class="w-full mt-1 bg-obsidian-900 border border-white/10 rounded-lg px-2.5 py-1.5 text-sm font-semibold text-white focus:outline-none focus:border-emerald-500"></select>
+              <p class="text-xs text-gray-400 mt-1">40 Questions • 100 Marks</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-obsidian-800 border border-white/15">
+              <span class="text-[10px] font-bold uppercase text-gray-400">Elective Subject 4</span>
+              <select id="exam-sub-4" class="w-full mt-1 bg-obsidian-900 border border-white/10 rounded-lg px-2.5 py-1.5 text-sm font-semibold text-white focus:outline-none focus:border-emerald-500"></select>
+              <p class="text-xs text-gray-400 mt-1">40 Questions • 100 Marks</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3: Exam Pacing Mode -->
+        <div class="p-4 rounded-2xl bg-obsidian-800/80 border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <p class="text-sm font-bold text-white">Exam Length & Pacing Mode</p>
+            <p class="text-xs text-gray-400">Choose full 180-question hall endurance (2 hrs) or an Express 40-question simulation (10 Qs/subject, 30 mins) scaled to 400 marks.</p>
+          </div>
+          <select id="exam-length-mode" class="px-4 py-2.5 rounded-xl bg-obsidian-900 border border-white/15 text-sm font-semibold text-emerald-400 focus:outline-none">
+            <option value="standard">Standard Full UTME (180 Qs • 120 Mins)</option>
+            <option value="express">Express Mock Simulation (40 Qs • 30 Mins)</option>
+          </select>
+        </div>
+
+        <!-- Keyboard Rules Briefing -->
+        <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/10">
+          <p class="text-xs font-bold text-gray-300 uppercase tracking-wider mb-2.5">JAMB 8-Key CBT Keyboard Controls</p>
+          <div class="flex flex-wrap gap-3 text-xs text-gray-300">
+            <span class="flex items-center gap-1.5"><kbd class="kbd-key">A</kbd><kbd class="kbd-key">B</kbd><kbd class="kbd-key">C</kbd><kbd class="kbd-key">D</kbd> Choose Option</span>
+            <span class="flex items-center gap-1.5"><kbd class="kbd-key">N</kbd> Next Question</span>
+            <span class="flex items-center gap-1.5"><kbd class="kbd-key">P</kbd> Previous Question</span>
+            <span class="flex items-center gap-1.5"><kbd class="kbd-key">R</kbd> Clear/Reverse Choice</span>
+            <span class="flex items-center gap-1.5"><kbd class="kbd-key">S</kbd> Submit Exam</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-end gap-3 pt-2">
+          <button onclick="navigateTo('dashboard')" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-white/5 hover:bg-white/10 text-sm font-semibold text-gray-300 transition">
+            Cancel
+          </button>
+          <button onclick="launchSession('exam')" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-obsidian-950 font-extrabold text-sm shadow-lg shadow-emerald-500/25 transition flex items-center justify-center gap-2">
+            <i data-lucide="monitor-play" class="w-5 h-5"></i> Enter CBT Exam Hall
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 3: PRACTICE SESSION & RAPID DRILLS SETUP (20 QUESTIONS)          -->
+    <!-- ===================================================================== -->
+    <section id="view-drill-setup" class="view-section hidden max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="glass-card rounded-3xl p-6 sm:p-8 space-y-6">
+        <div class="border-b border-white/10 pb-5">
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Interactive Practice Mode + Kay AI Tutor</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">20-Question Rapid Practice Drill</h2>
+          <p class="text-sm text-gray-400 mt-1">Sharpen speed and accuracy with instant explanations from <span class="text-emerald-400 font-semibold">Kay AI</span> after every question.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div class="space-y-2">
+            <label class="block text-xs font-bold uppercase tracking-wider text-gray-300">Select Subject</label>
+            <select id="drill-subject-select" onchange="populateDrillTopics()" class="w-full px-4 py-3 rounded-xl bg-obsidian-800 border border-white/15 text-white text-sm focus:outline-none focus:border-amber-400">
+              <!-- Populated dynamically -->
+            </select>
+          </div>
+
+          <div class="space-y-2">
+            <label class="block text-xs font-bold uppercase tracking-wider text-gray-300">Focus Syllabus Topic</label>
+            <select id="drill-topic-select" class="w-full px-4 py-3 rounded-xl bg-obsidian-800 border border-white/15 text-white text-sm focus:outline-none focus:border-amber-400">
+              <option value="ALL">All Syllabus Topics (Mixed Drill)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <label class="block text-xs font-bold uppercase tracking-wider text-gray-300">Drill Difficulty Level</label>
+          <div class="grid grid-cols-3 gap-3">
+            <button type="button" onclick="setDifficulty('drill', 'easy')" data-diff="easy" class="diff-btn-drill py-3 px-4 rounded-xl border border-white/15 bg-obsidian-800 text-xs font-bold text-gray-300 transition">
+              Easy Mode
+            </button>
+            <button type="button" onclick="setDifficulty('drill', 'intermediate')" data-diff="intermediate" class="diff-btn-drill py-3 px-4 rounded-xl border-2 border-amber-400 bg-amber-500/15 text-xs font-bold text-amber-300 transition">
+              Intermediate Mode
+            </button>
+            <button type="button" onclick="setDifficulty('drill', 'hard')" data-diff="hard" class="diff-btn-drill py-3 px-4 rounded-xl border border-white/15 bg-obsidian-800 text-xs font-bold text-gray-300 transition">
+              Hard Mode
+            </button>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/20 flex items-center justify-center text-emerald-400">
+              <i data-lucide="bot" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <p class="text-sm font-bold text-white">Instant Feedback & Kay AI Sidekick</p>
+              <p class="text-xs text-gray-300">Reveal correct answers immediately and ask Kay for step-by-step breakdowns.</p>
+            </div>
+          </div>
+          <input type="checkbox" id="drill-instant-feedback" checked class="w-5 h-5 accent-emerald-500 rounded cursor-pointer" />
+        </div>
+
+        <div class="flex justify-end gap-3 pt-2">
+          <button onclick="launchSession('drill')" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-obsidian-950 font-extrabold text-sm shadow-lg shadow-amber-500/25 transition flex items-center justify-center gap-2">
+            <i data-lucide="zap" class="w-5 h-5"></i> Start 20-Question Drill
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 4: ACTIVE CBT EXAM & PRACTICE DRILL ARENA                        -->
+    <!-- ===================================================================== -->
+    <section id="view-cbt-arena" class="view-section hidden min-h-screen flex flex-col">
+      <!-- Authentic CBT Top Header -->
+      <div class="cbt-surface bg-obsidian-900 border-b border-white/10 px-3 sm:px-6 py-2.5 sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+          <!-- Candidate Info + Passport -->
+          <div class="flex items-center gap-3">
+            <img id="cbt-passport-img" src="https://placehold.co/80x96/10B981/FFFFFF?text=UTME" alt="Candidate" class="w-10 h-12 rounded-lg object-cover border border-emerald-500/50" />
+            <div>
+              <div class="flex items-center gap-2">
+                <span id="cbt-candidate-name" class="text-xs sm:text-sm font-bold">Candidate Name</span>
+                <span id="cbt-mode-badge" class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-emerald-500/20 text-emerald-400">FULL UTME</span>
+              </div>
+              <p class="text-[11px] font-mono cbt-muted text-gray-400">REG: <span id="cbt-reg-no">2027901482KB</span> • <span id="cbt-diff-label" class="uppercase">INTERMEDIATE</span></p>
+            </div>
+          </div>
+
+          <!-- Subject Tabs (4 tabs for Full Exam, 1 tab for Drill) -->
+          <div id="cbt-subject-tabs" class="flex items-center gap-1.5 overflow-x-auto max-w-full py-1">
+            <!-- Populated dynamically -->
+          </div>
+
+          <!-- Timer, Calculator, Theme Toggle & Submit -->
+          <div class="flex items-center gap-2 sm:gap-3 ml-auto sm:ml-0">
+            <button onclick="toggleCbtPaperTheme()" title="Toggle Official Bright Exam Paper Mode" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-semibold flex items-center gap-1.5">
+              <i data-lucide="sun-moon" class="w-4 h-4 text-amber-400"></i>
+              <span class="hidden md:inline">Hall Theme</span>
+            </button>
+
+            <button onclick="toggleCalculator()" title="JAMB On-Screen Calculator" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-semibold flex items-center gap-1.5">
+              <i data-lucide="calculator" class="w-4 h-4 text-emerald-400"></i>
+              <span class="hidden md:inline">Calc</span>
+            </button>
+
+            <div id="cbt-timer-box" class="px-3 py-1.5 rounded-xl bg-obsidian-800 border border-emerald-500/30 font-mono text-sm sm:text-base font-extrabold text-emerald-400 flex items-center gap-1.5">
+              <i data-lucide="clock" class="w-4 h-4"></i>
+              <span id="cbt-timer-display">02:00:00</span>
+            </div>
+
+            <button onclick="promptSubmitSession()" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs sm:text-sm shadow transition">
+              Submit <span class="hidden sm:inline">(S)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main CBT Workspace -->
+      <div class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 grid grid-cols-1 lg:grid-cols-12 gap-5">
+        
+        <!-- Left/Center Question & Passage Area (8 cols on desktop) -->
+        <div class="lg:col-span-8 flex flex-col gap-4">
+          <!-- Comprehension Passage Split Card (Visible only when question has a passage) -->
+          <div id="cbt-passage-box" class="hidden cbt-surface glass-card rounded-2xl p-4 sm:p-5 border-l-4 border-l-amber-400 max-h-60 overflow-y-auto">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+                <i data-lucide="file-text" class="w-4 h-4"></i> Reading Comprehension / Cloze Passage
+              </span>
+              <span class="text-[11px] cbt-muted text-gray-400">Read carefully before answering</span>
+            </div>
+            <p id="cbt-passage-text" class="text-sm leading-relaxed whitespace-pre-line"></p>
+          </div>
+
+          <!-- Question Card -->
+          <div class="cbt-surface glass-card rounded-2xl p-5 sm:p-7 flex-1 flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
+                <div class="flex items-center gap-2">
+                  <span id="cbt-q-number" class="px-3 py-1 rounded-lg bg-emerald-500/15 text-emerald-400 font-mono text-xs sm:text-sm font-bold">Question 1 of 60</span>
+                  <span id="cbt-q-topic" class="text-xs cbt-muted text-gray-400 font-medium">• Lexis & Structure</span>
+                </div>
+                <button onclick="toggleFlagQuestion()" id="cbt-flag-btn" class="px-3 py-1 rounded-lg bg-white/5 hover:bg-amber-500/20 border border-white/10 text-xs font-semibold text-amber-400 flex items-center gap-1.5 transition">
+                  <i data-lucide="flag" class="w-3.5 h-3.5"></i> <span>Flag for Review</span>
+                </button>
+              </div>
+
+              <!-- Question Stem -->
+              <div id="cbt-q-stem" class="text-base sm:text-lg font-medium leading-relaxed">
+                Loading question...
+              </div>
+
+              <!-- Options A - D -->
+              <div id="cbt-options-container" class="space-y-3 pt-2">
+                <!-- Rendered dynamically -->
+              </div>
+
+              <!-- Instant Drill Feedback Banner (Only shown in Drill Mode when enabled & answered) -->
+              <div id="cbt-drill-feedback" class="hidden p-4 rounded-2xl bg-obsidian-800 border border-emerald-500/30 space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span id="cbt-drill-verdict" class="text-sm font-bold"></span>
+                  <button onclick="askKayAboutCurrentQuestion()" class="px-3 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 text-xs font-bold flex items-center gap-1.5 transition">
+                    <i data-lucide="bot" class="w-4 h-4"></i> Ask Kay to Explain This
+                  </button>
+                </div>
+                <p id="cbt-drill-short-exp" class="text-xs text-gray-300 leading-relaxed"></p>
+              </div>
+            </div>
+
+            <!-- Bottom Navigation Controls -->
+            <div class="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2">
+                <button onclick="prevQuestion()" class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition">
+                  <i data-lucide="chevron-left" class="w-4 h-4"></i> Previous <span class="hidden sm:inline font-mono text-[11px] opacity-70">(P)</span>
+                </button>
+                <button onclick="clearCurrentAnswer()" class="px-3.5 py-2.5 rounded-xl bg-white/5 hover:bg-rose-500/15 border border-white/15 text-xs sm:text-sm font-semibold text-gray-300 hover:text-rose-300 transition">
+                  Clear <span class="hidden sm:inline font-mono text-[11px] opacity-70">(R)</span>
+                </button>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <button id="cbt-ask-kay-btn" onclick="askKayAboutCurrentQuestion()" class="hidden px-3.5 py-2.5 rounded-xl bg-purple-500/15 hover:bg-purple-500/25 border border-purple-500/30 text-purple-300 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition">
+                  <i data-lucide="sparkles" class="w-4 h-4"></i> Kay AI Help
+                </button>
+                <button onclick="nextQuestion()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow transition">
+                  Next <span class="hidden sm:inline font-mono text-[11px] opacity-80">(N)</span> <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Question Palette & Shortcut HUD (4 cols on desktop) -->
+        <div class="lg:col-span-4 space-y-4">
+          <div class="cbt-surface glass-card rounded-2xl p-4 sm:p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold uppercase tracking-wider">Question Palette</h3>
+              <span id="cbt-answered-counter" class="text-xs font-mono font-bold text-emerald-400">0 / 60 Answered</span>
+            </div>
+
+            <!-- Legend -->
+            <div class="grid grid-cols-2 gap-2 text-[11px] cbt-muted text-gray-400">
+              <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Answered</div>
+              <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-white/10 border border-white/20 inline-block"></span> Unattempted</div>
+              <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-500 inline-block"></span> Flagged</div>
+              <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded ring-2 ring-sky-400 bg-sky-500/30 inline-block"></span> Current</div>
+            </div>
+
+            <!-- Number Grid -->
+            <div id="cbt-palette-grid" class="grid grid-cols-8 sm:grid-cols-10 lg:grid-cols-8 gap-1.5 max-h-72 overflow-y-auto pr-1">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- Desktop 8-Key Shortcut HUD -->
+          <div class="hidden lg:block cbt-surface glass-card rounded-2xl p-4 space-y-2">
+            <p class="text-[11px] font-bold uppercase tracking-wider cbt-muted text-gray-400">8-Key JAMB Keypad Active</p>
+            <div class="grid grid-cols-2 gap-1.5 text-xs">
+              <div><kbd class="kbd-key">A-D</kbd> Select Option</div>
+              <div><kbd class="kbd-key">N</kbd> Next Question</div>
+              <div><kbd class="kbd-key">P</kbd> Prev Question</div>
+              <div><kbd class="kbd-key">R</kbd> Clear Answer</div>
+              <div class="col-span-2"><kbd class="kbd-key">S</kbd> Open Submit Dialog</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 5: OFFICIAL UTME RESULT SLIP & POST-EXAM REVIEW                  -->
+    <!-- ===================================================================== -->
+    <section id="view-results" class="view-section hidden max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+      <!-- Printable Result Slip Card -->
+      <div id="official-result-slip" class="glass-card rounded-3xl p-6 sm:p-8 border-2 border-emerald-500/30 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-6">
+          <div class="flex items-center gap-4">
+            <img id="res-passport-img" src="https://placehold.co/120x140/10B981/FFFFFF?text=UTME" alt="Candidate" class="w-20 h-24 rounded-xl object-cover border-2 border-emerald-400" />
+            <div>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-400">KB's JAMB Services • Official Mock Slip</span>
+              <h2 id="res-candidate-name" class="text-xl sm:text-2xl font-extrabold text-white mt-1">Candidate Name</h2>
+              <p class="text-xs font-mono text-gray-400">Email: <span id="res-reg-no" class="text-white">—</span> • Course: <span id="res-course" class="text-amber-400">Medicine & Surgery</span></p>
+              <p id="res-date" class="text-xs text-gray-400 mt-0.5">Date: Nov 30, 2026</p>
+            </div>
+          </div>
+
+          <div class="text-left sm:text-right bg-obsidian-800/90 px-5 py-4 rounded-2xl border border-white/10">
+            <span class="text-xs font-bold uppercase tracking-wider text-gray-400">Aggregate Score</span>
+            <div class="flex items-baseline sm:justify-end gap-1.5 mt-1">
+              <span id="res-total-score" class="text-4xl font-black font-mono text-emerald-400">0</span>
+              <span id="res-max-score" class="text-base font-mono text-gray-400">/ 400</span>
+            </div>
+            <span id="res-remark-badge" class="inline-block mt-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300">DISTINCTION</span>
+          </div>
+        </div>
+
+        <!-- Subject Breakdown Table -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-white/10 text-xs font-bold uppercase text-gray-400">
+                <th class="py-3 px-4">Subject</th>
+                <th class="py-3 px-4">Questions</th>
+                <th class="py-3 px-4">Correct</th>
+                <th class="py-3 px-4 text-right">UTME Score (/100)</th>
+              </tr>
+            </thead>
+            <tbody id="res-subject-rows" class="divide-y divide-white/10 text-sm">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 text-xs text-gray-400">
+          <span>Verified by <strong class="text-white">KB's JAMB Services</strong> & <strong class="text-emerald-400">PrintKay's Tech</strong></span>
+          <span>Support: 09020730693</span>
+        </div>
+      </div>
+
+      <!-- Result Action Buttons -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap gap-3">
+          <button onclick="downloadResultSlip()" class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm flex items-center gap-2 shadow transition">
+            <i data-lucide="download" class="w-4 h-4"></i> Download Result Slip (PNG)
+          </button>
+          <button onclick="toggleReviewSection()" class="px-5 py-3 rounded-xl bg-purple-600/20 hover:bg-purple-600/30 border border-purple-500/40 text-purple-300 font-bold text-sm flex items-center gap-2 transition">
+            <i data-lucide="eye" class="w-4 h-4"></i> Review Corrections & Ask Kay AI
+          </button>
+        </div>
+        <button onclick="navigateTo('dashboard')" class="px-5 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-sm font-semibold text-gray-200 transition">
+          Back to Dashboard
+        </button>
+      </div>
+
+      <div id="rate-slot-results"></div>
+      <!-- Post-Exam Detailed Review List -->
+      <div id="post-exam-review-container" class="hidden space-y-4 pt-4">
+        <h3 class="text-lg font-bold text-white">Question-by-Question Review & Kay AI Explanations</h3>
+        <div id="post-exam-review-list" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 6: 2027 JAMB SYLLABUS STUDY HUB & KAY AI ROOM                    -->
+    <!-- ===================================================================== -->
+    <section id="view-study-hub" class="view-section hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-sky-400">2027 UTME Syllabus Mastery</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Structured Study Hub & Kay AI Tutor</h2>
+          <p class="text-sm text-gray-400">Browse curated JAMB syllabus notes, exam traps, and discuss any topic directly with Kay.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <select id="study-subject-filter" onchange="renderSyllabusTopics()" class="px-4 py-2.5 rounded-xl bg-obsidian-800 border border-white/15 text-sm font-semibold text-white focus:outline-none focus:border-sky-400">
+            <!-- Populated dynamically -->
+          </select>
+          <button onclick="toggleKayDrawer(true)" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold flex items-center gap-2 shadow">
+            <i data-lucide="bot" class="w-4 h-4"></i> Chat with Kay
+          </button>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-3xl p-5 space-y-3">
+        <div class="flex items-center gap-2"><i data-lucide="compass" class="w-5 h-5 text-emerald-400"></i><h3 class="text-base font-bold text-white">Course Finder — Kay finds your JAMB subject combination</h3></div>
+        <form onsubmit="runCourseFinder(event)" class="flex flex-col sm:flex-row gap-2">
+          <input id="cf-input" list="cf-list" autocomplete="off" placeholder="Type your course e.g. Nursing, Law, Software Engineering..." class="flex-1 px-4 py-3 rounded-xl bg-obsidian-800 border border-white/15 text-sm text-white focus:outline-none focus:border-emerald-500" />
+          <datalist id="cf-list"></datalist>
+          <button class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold">Find Subjects</button>
+        </form>
+        <div id="cf-result" class="grid gap-3 md:grid-cols-2"></div>
+        <p class="text-[11px] text-gray-500">Typical UTME combinations and estimated cut-offs. Universities differ slightly — always confirm in the official JAMB brochure.</p>
+      </div>
+      <div id="syllabus-topics-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <div id="rate-slot-study" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-6"></div>
+    <!-- ===================================================================== -->
+    <!-- VIEW 7: CANDIDATE PROFILE & PASSPORT UPLOADER                         -->
+    <!-- ===================================================================== -->
+    <section id="view-profile" class="view-section hidden max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="glass-card rounded-3xl p-6 sm:p-8 space-y-6">
+        <div class="border-b border-white/10 pb-4">
+          <h2 class="text-2xl font-extrabold text-white">Candidate Profile & JAMB Passport</h2>
+          <p class="text-sm text-gray-400">Your uploaded passport appears on your dashboard, CBT exam hall header, and official UTME result slip.</p>
+        </div>
+
+        <form onsubmit="saveCandidateProfile(event)" class="space-y-6">
+          <!-- Passport Upload Box -->
+          <div class="flex flex-col sm:flex-row items-center gap-6 p-5 rounded-2xl bg-obsidian-800/80 border border-white/10">
+            <div class="w-32 h-36 rounded-2xl overflow-hidden border-2 border-emerald-500 bg-obsidian-900 shrink-0 shadow-lg">
+              <img id="profile-passport-preview" src="https://placehold.co/160x190/10B981/FFFFFF?text=PASSPORT" alt="Passport Preview" class="w-full h-full object-cover" />
+            </div>
+            <div class="space-y-3 text-center sm:text-left">
+              <h3 class="text-base font-bold text-white">Upload Biometric Passport Photograph</h3>
+              <p class="text-xs text-gray-400">Recommended: Clear front-facing portrait on a plain/light background (JPG or PNG, auto-optimized).</p>
+              <label class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold cursor-pointer transition shadow">
+                <i data-lucide="camera" class="w-4 h-4"></i> Choose Passport Photo
+                <input type="file" accept="image/*" onchange="handlePassportUpload(event)" class="hidden" />
+              </label>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="space-y-1.5">
+              <label class="text-xs font-bold uppercase text-gray-300">Full Name (Surname First)</label>
+              <input type="text" id="prof-name" required placeholder="e.g. OKAFOR CHINEDU DAVID" class="w-full px-4 py-3 rounded-xl bg-obsidian-800 border border-white/15 text-white text-sm focus:outline-none focus:border-emerald-500" />
+            </div>
+            <div class="space-y-1.5">
+              <label class="text-xs font-bold uppercase text-gray-300">Email Address</label>
+              <input type="email" id="prof-email" required readonly placeholder="candidate@example.com" class="w-full px-4 py-3 rounded-xl bg-obsidian-800 border border-white/15 text-white text-sm focus:outline-none focus:border-emerald-500" />
+            </div>
+            <div class="space-y-1.5">
+              <label class="text-xs font-bold uppercase text-gray-300">Target University Course</label>
+              <select id="prof-course" class="w-full px-4 py-3 rounded-xl bg-obsidian-800 border border-white/15 text-white text-sm focus:outline-none focus:border-emerald-500"></select>
+            </div>
+          </div>
+
+          <div class="flex justify-end gap-3">
+            <button type="submit" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow transition">
+              Save Candidate Profile
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 8: EXECUTIVE ADMIN COMMAND CENTER                                -->
+    <!-- ===================================================================== -->
+    <section id="view-admin" class="view-section hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-purple-500/20 text-purple-300 border border-purple-500/30">KB's JAMB Services × PrintKay's Tech</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Executive Admin Dashboard</h2>
+          <p class="text-sm text-gray-400">Monitor candidate sign-ups, active learners, pass rates (≥200), top scorers, and live API integrations.</p>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <button onclick="exportAdminCSV()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5 shadow">
+            <i data-lucide="file-spreadsheet" class="w-4 h-4"></i> Export CSV
+          </button>
+          <button onclick="navigateTo('dashboard')" class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-semibold text-gray-300">
+            Exit Admin
+          </button>
+        </div>
+      </div>
+
+      <!-- Admin KPI Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="glass-card rounded-2xl p-5">
+          <span class="text-xs font-bold uppercase text-gray-400">Total Signed-Up Candidates</span>
+          <p id="admin-kpi-total" class="text-3xl font-black font-mono text-white mt-2">0</p>
+          <span class="text-xs text-emerald-400">2027 UTME Cohort</span>
+        </div>
+        <div class="glass-card rounded-2xl p-5">
+          <span class="text-xs font-bold uppercase text-gray-400">Active Today</span>
+          <p id="admin-kpi-active" class="text-3xl font-black font-mono text-sky-400 mt-2">0</p>
+          <span class="text-xs text-gray-400">Live & recent sessions</span>
+        </div>
+        <div class="glass-card rounded-2xl p-5">
+          <span class="text-xs font-bold uppercase text-gray-400">Passed Benchmark (≥ 200)</span>
+          <p id="admin-kpi-passed" class="text-3xl font-black font-mono text-emerald-400 mt-2">0</p>
+          <span id="admin-kpi-passrate" class="text-xs text-emerald-300">0% Pass Rate</span>
+        </div>
+        <div class="glass-card rounded-2xl p-5">
+          <span class="text-xs font-bold uppercase text-gray-400">Highest Recorded Score</span>
+          <p id="admin-kpi-highest" class="text-3xl font-black font-mono text-amber-400 mt-2">0</p>
+          <span id="admin-kpi-topper" class="text-xs text-amber-300 truncate block">—</span>
+        </div>
+      </div>
+
+      <!-- Candidate Directory & Leaderboard Table -->
+      <div class="glass-card rounded-3xl p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <h3 class="text-lg font-bold text-white">Candidate Performance & Activity Directory</h3>
+          <div class="flex flex-wrap items-center gap-2">
+            <input type="text" id="admin-search-input" oninput="renderAdminTable()" placeholder="Search name, reg no, course..." class="px-3.5 py-2 rounded-xl bg-obsidian-800 border border-white/15 text-xs text-white focus:outline-none focus:border-purple-400" />
+            <select id="admin-filter-select" onchange="renderAdminTable()" class="px-3.5 py-2 rounded-xl bg-obsidian-800 border border-white/15 text-xs text-white focus:outline-none">
+              <option value="ALL">All Candidates</option>
+              <option value="PASSED">Passed (≥ 200)</option>
+              <option value="TOP">High Scorers (≥ 300)</option>
+              <option value="ACTIVE">Active Today</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-white/10 text-[11px] font-bold uppercase text-gray-400">
+                <th class="py-3 px-3">Candidate</th>
+                <th class="py-3 px-3">Target Course</th>
+                <th class="py-3 px-3">Status</th>
+                <th class="py-3 px-3">Highest Score</th>
+                <th class="py-3 px-3">UTME Verdict</th>
+                <th class="py-3 px-3">Last Active</th>
+              </tr>
+            </thead>
+            <tbody id="admin-candidates-tbody" class="divide-y divide-white/10 text-xs sm:text-sm">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Live Question Bank API & Kay AI Configuration + Custom Question Creator -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="glass-card rounded-3xl p-6 space-y-4">
+          <h3 class="text-lg font-bold text-white flex items-center gap-2">
+            <i data-lucide="key-round" class="w-5 h-5 text-amber-400"></i> Live Question Bank & Kay AI Keys
+          </h3>
+          <p class="text-xs text-gray-400">Connect your ALOC Nigerian Past Questions API Token and Gemini API Key for unlimited live questions and deep AI tutoring.</p>
+          <div class="space-y-3">
+            <div>
+              <label class="text-xs font-bold text-gray-300">ALOC Past Questions AccessToken (questions.aloc.com.ng)</label>
+              <input type="text" id="cfg-aloc-token" placeholder="Enter ALOC AccessToken (optional - built-in bank active)" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-obsidian-800 border border-white/15 text-xs text-white font-mono" />
+            </div>
+            <div>
+              <label class="text-xs font-bold text-gray-300">Google Gemini API Key (Powers Kay AI Live LLM)</label>
+              <input type="password" id="cfg-gemini-key" placeholder="AIzaSy... (optional - smart offline tutor built-in)" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-obsidian-800 border border-white/15 text-xs text-white font-mono" />
+            </div>
+            <button onclick="saveApiConfig(); syncLiveQuestions(true)"  class="px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold transition">
+              Save API Configuration
+            </button>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-3xl p-6 space-y-4">
+          <h3 class="text-lg font-bold text-white flex items-center gap-2">
+            <i data-lucide="plus-circle" class="w-5 h-5 text-emerald-400"></i> Add Custom 2027 Mock Question
+          </h3>
+          <form onsubmit="addCustomQuestion(event)" class="space-y-3">
+            <div class="grid grid-cols-2 gap-2.5">
+              <select id="cq-subject" class="px-3 py-2 rounded-xl bg-obsidian-800 border border-white/15 text-xs text-white"></select>
+              <select id="cq-difficulty" class="px-3 py-2 rounded-xl bg-obsidian-800 border border-white/15 text-xs text-white">
+                <option value="easy">Easy</option>
+                <option value="intermediate" selected>Intermediate</option>
+                <option value="hard">Hard</option>
+              </select>
+            </div>
+            <input type="text" id="cq-stem" required placeholder="Enter question text..." class="w-full px-3.5 py-2 rounded-xl bg-obsidian-800 border border-white/15 text-xs text-white" />
+            <div class="grid grid-cols-2 gap-2">
+              <input type="text" id="cq-opt-a" required placeholder="Option A" class="px-3 py-2 rounded-xl bg-obsidian-800 border border-white/15 text-xs text-white" />
+              <input type="text" id="cq-opt-b" required placeholder="Option B" class="px-3 py-2 rounded-xl bg-obsidian-800 border border-white/15 text-xs text-white" />
+              <input type="text" id="cq-opt-c" required placeholder="Option C" class="px-3 py-2 rounded-xl bg-obsidian-800 border border-white/15 text-xs text-white" />
+              <input type="text" id="cq-opt-d" required placeholder="Option D" class="px-3 py-2 rounded-xl bg-obsidian-800 border border-white/15 text-xs text-white" />
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <select id="cq-answer" class="px-3 py-2 rounded-xl bg-obsidian-800 border border-white/15 text-xs text-emerald-400 font-bold">
+                <option value="0">Correct: A</option>
+                <option value="1">Correct: B</option>
+                <option value="2">Correct: C</option>
+                <option value="3">Correct: D</option>
+              </select>
+              <input type="text" id="cq-explanation" required placeholder="Brief explanation for Kay AI..." class="col-span-2 px-3 py-2 rounded-xl bg-obsidian-800 border border-white/15 text-xs text-white" />
+            </div>
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">
+              Publish Question to Bank
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- FLOATING JAMB ON-SCREEN CALCULATOR MODAL                              -->
+  <!-- ===================================================================== -->
+  <div id="jamb-calculator" class="hidden fixed bottom-20 right-4 sm:right-8 z-50 w-72 glass-card rounded-2xl p-4 border border-emerald-500/40 shadow-2xl">
+    <div class="flex items-center justify-between mb-3">
+      <span class="text-xs font-bold uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
+        <i data-lucide="calculator" class="w-4 h-4"></i> JAMB CBT Calc
+      </span>
+      <button onclick="toggleCalculator()" class="text-gray-400 hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
+    </div>
+    <input type="text" id="calc-display" readonly value="0" class="w-full px-3 py-2.5 mb-3 rounded-xl bg-obsidian-950 border border-white/15 text-right font-mono text-xl font-bold text-emerald-400" />
+    <div class="grid grid-cols-4 gap-1.5 font-mono text-sm font-bold">
+      <button onclick="calcClear()" class="py-2.5 rounded-lg bg-rose-500/20 text-rose-300 hover:bg-rose-500/30">C</button>
+      <button onclick="calcSqrt()" class="py-2.5 rounded-lg bg-white/10 hover:bg-white/20 text-amber-300">√</button>
+      <button onclick="calcPercent()" class="py-2.5 rounded-lg bg-white/10 hover:bg-white/20 text-amber-300">%</button>
+      <button onclick="calcInput('/')" class="py-2.5 rounded-lg bg-emerald-500/20 text-emerald-300 hover:bg-emerald-500/30">÷</button>
+
+      <button onclick="calcInput('7')" class="py-2.5 rounded-lg bg-obsidian-800 hover:bg-white/10">7</button>
+      <button onclick="calcInput('8')" class="py-2.5 rounded-lg bg-obsidian-800 hover:bg-white/10">8</button>
+      <button onclick="calcInput('9')" class="py-2.5 rounded-lg bg-obsidian-800 hover:bg-white/10">9</button>
+      <button onclick="calcInput('*')" class="py-2.5 rounded-lg bg-emerald-500/20 text-emerald-300 hover:bg-emerald-500/30">×</button>
+
+      <button onclick="calcInput('4')" class="py-2.5 rounded-lg bg-obsidian-800 hover:bg-white/10">4</button>
+      <button onclick="calcInput('5')" class="py-2.5 rounded-lg bg-obsidian-800 hover:bg-white/10">5</button>
+      <button onclick="calcInput('6')" class="py-2.5 rounded-lg bg-obsidian-800 hover:bg-white/10">6</button>
+      <button onclick="calcInput('-')" class="py-2.5 rounded-lg bg-emerald-500/20 text-emerald-300 hover:bg-emerald-500/30">−</button>
+
+      <button onclick="calcInput('1')" class="py-2.5 rounded-lg bg-obsidian-800 hover:bg-white/10">1</button>
+      <button onclick="calcInput('2')" class="py-2.5 rounded-lg bg-obsidian-800 hover:bg-white/10">2</button>
+      <button onclick="calcInput('3')" class="py-2.5 rounded-lg bg-obsidian-800 hover:bg-white/10">3</button>
+      <button onclick="calcInput('+')" class="py-2.5 rounded-lg bg-emerald-500/20 text-emerald-300 hover:bg-emerald-500/30">+</button>
+
+      <button onclick="calcInput('0')" class="col-span-2 py-2.5 rounded-lg bg-obsidian-800 hover:bg-white/10">0</button>
+      <button onclick="calcInput('.')" class="py-2.5 rounded-lg bg-obsidian-800 hover:bg-white/10">.</button>
+      <button onclick="calcEval()" class="py-2.5 rounded-lg bg-emerald-500 text-obsidian-950 font-extrabold hover:bg-emerald-400">=</button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- "KAY" AI STUDY COMPANION SLIDE-OVER DRAWER                            -->
+  <!-- ===================================================================== -->
+  <div id="kay-ai-drawer" class="fixed inset-y-0 right-0 z-50 w-full sm:w-[420px] glass-card border-l border-emerald-500/30 transform translate-x-full transition-transform duration-300 flex flex-col">
+    <!-- Kay Header -->
+    <div class="p-4 border-b border-white/10 bg-gradient-to-r from-emerald-950/90 to-obsidian-900 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center text-obsidian-950 font-black text-base shadow-lg">
+          K
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h3 class="text-sm font-extrabold text-white">Kay — UTME Study AI</h3>
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          </div>
+          <p class="text-[11px] text-emerald-300">PrintKay's Tech Academic Mentor</p>
+        </div>
+      </div>
+      <button onclick="toggleKayDrawer(false)" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-gray-300">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <!-- Chat Feed -->
+    <div id="kay-chat-messages" class="flex-1 p-4 overflow-y-auto space-y-3 text-sm">
+      <div class="p-3.5 rounded-2xl rounded-tl-none bg-emerald-500/10 border border-emerald-500/25 text-gray-200 space-y-1.5">
+        <p class="font-bold text-emerald-400 text-xs">Kay AI</p>
+        <p class="leading-relaxed">How far, Scholar! 👋 I'm <strong>Kay</strong>, your personal 2027 UTME study partner built by PrintKay's Tech. Ask me to break down any tricky question, give you memory mnemonics, or quiz you on any JAMB topic!</p>
+      </div>
+    </div>
+
+    <!-- Quick Prompt Chips -->
+    <div class="px-4 py-2 border-t border-white/10 flex gap-1.5 overflow-x-auto">
+      <button onclick="sendQuickKayPrompt('Give me a 2027 JAMB Use of English stress pattern tip')" class="shrink-0 px-2.5 py-1 rounded-full bg-white/5 hover:bg-emerald-500/20 border border-white/10 text-[11px] text-gray-300">
+        English Stress Tips
+      </button>
+      <button onclick="sendQuickKayPrompt('Quiz me with 1 hard UTME question right now!')" class="shrink-0 px-2.5 py-1 rounded-full bg-white/5 hover:bg-emerald-500/20 border border-white/10 text-[11px] text-gray-300">
+        Quiz Me!
+      </button>
+      <button onclick="sendQuickKayPrompt('How do I score 320+ in 2027 JAMB?')" class="shrink-0 px-2.5 py-1 rounded-full bg-white/5 hover:bg-emerald-500/20 border border-white/10 text-[11px] text-gray-300">
+        320+ Strategy
+      </button>
+    </div>
+
+    <!-- Chat Input Form -->
+    <form onsubmit="handleKayChatSubmit(event)" class="p-3 border-t border-white/10 bg-obsidian-950/90 flex items-center gap-2">
+      <input type="text" id="kay-chat-input" placeholder="Ask Kay anything about JAMB..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-obsidian-800 border border-white/15 text-xs sm:text-sm text-white focus:outline-none focus:border-emerald-400" />
+      <button type="submit" class="p-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-bold transition">
+        <i data-lucide="send" class="w-4 h-4"></i>
+      </button>
+    </form>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- CUSTOM CONFIRMATION & ADMIN PIN MODALS (NO NATIVE alert/confirm)      -->
+  <!-- ===================================================================== -->
+  <div id="custom-modal-backdrop" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div id="custom-modal-box" class="glass-card rounded-3xl max-w-md w-full p-6 space-y-4 border border-white/15">
+      <h3 id="modal-title" class="text-lg font-extrabold text-white">Confirm Action</h3>
+      <div id="modal-body" class="text-sm text-gray-300"></div>
+      <div id="modal-actions" class="flex justify-end gap-2.5 pt-2"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER                                                                -->
+  <!-- ===================================================================== -->
+  <footer id="main-footer" class="border-t border-white/10 bg-obsidian-950 py-6 px-4 sm:px-6 lg:px-8 mt-auto">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-gray-400">
+      <div class="text-center md:text-left space-y-1">
+        <p class="text-gray-200 font-semibold">
+          Organized by <span class="text-amber-400">KB's JAMB Services</span> • Built & Powered by <span class="text-emerald-400">PrintKay's Tech</span> (PrintKay's Digital Enterprise)
+        </p>
+        <p>© 2026–2027 2027 UTME CBT Replica & Study Suite. All Rights Reserved.</p>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <a href="https://wa.me/2349020730693" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-emerald-400 hover:text-emerald-300 font-semibold">
+          <i data-lucide="phone-call" class="w-3.5 h-3.5"></i> WhatsApp/Call: 09020730693
+        </a>
+        <a href="https://tiktok.com/@printkaysdigitalenterprise" target="_blank" rel="noopener" class="hover:text-white transition">
+          TikTok: @printkaysdigitalenterprise
+        </a>
+        <a href="https://printkaysdigitalenterprise.vercel.app" target="_blank" rel="noopener" class="text-amber-400 hover:underline">
+          PrintKay's Hub
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION JAVASCRIPT ENGINE                                         -->
+  <!-- ===================================================================== -->
+  <script src="bank.js"></script>
+  <script>
+    /*************************************************************************
+     * 1. NIGERIAN UNIVERSITY COURSES & JAMB SUBJECT COMBINATION DATABASE
+     *************************************************************************/
+    const COURSES_DB = [
+      { name: "Medicine & Surgery", subjects: ["Use of English", "Biology", "Chemistry", "Physics"], cutoff: 290 },
+      { name: "Computer Science", subjects: ["Use of English", "Mathematics", "Physics", "Chemistry"], cutoff: 250 },
+      { name: "Marine Engineering", subjects: ["Use of English", "Mathematics", "Physics", "Chemistry"], cutoff: 240 },
+      { name: "Mechanical Engineering", subjects: ["Use of English", "Mathematics", "Physics", "Chemistry"], cutoff: 240 },
+      { name: "Civil Engineering", subjects: ["Use of English", "Mathematics", "Physics", "Chemistry"], cutoff: 235 },
+      { name: "Pharmacy", subjects: ["Use of English", "Biology", "Chemistry", "Physics"], cutoff: 270 },
+      { name: "Nursing Science", subjects: ["Use of English", "Biology", "Chemistry", "Physics"], cutoff: 265 },
+      { name: "Law (LL.B)", subjects: ["Use of English", "Literature-in-English", "Government", "Economics"], cutoff: 275 },
+      { name: "Accounting", subjects: ["Use of English", "Mathematics", "Economics", "Accounting"], cutoff: 230 },
+      { name: "Economics", subjects: ["Use of English", "Mathematics", "Economics", "Government"], cutoff: 225 },
+      { name: "Mass Communication", subjects: ["Use of English", "Literature-in-English", "Government", "Economics"], cutoff: 230 },
+      { name: "Political Science", subjects: ["Use of English", "Government", "Economics", "Literature-in-English"], cutoff: 215 },
+      { name: "Microbiology", subjects: ["Use of English", "Biology", "Chemistry", "Physics"], cutoff: 220 }
+    ];
+    (function () {
+      const S = ["Mathematics","Physics","Chemistry"], B = ["Biology","Chemistry","Physics"], C = ["Mathematics","Economics","Accounting"],
+            G = ["Mathematics","Economics","Government"], L = ["Literature-in-English","Government","Economics"];
+      const x = (n, k, u, a = "") => ({ name: n, subjects: ["Use of English", ...k], cutoff: u, alias: a });
+      COURSES_DB.push(
+        x("Dentistry & Dental Surgery",B,285,"dentist dental"), x("Medical Laboratory Science",B,255,"mls lab scientist"),
+        x("Physiotherapy",B,250,"physio"), x("Radiography",B,235,"radiographer"), x("Anatomy",B,245), x("Physiology",B,240),
+        x("Biochemistry",B,230), x("Public Health",B,220), x("Veterinary Medicine",B,250,"vet"), x("Optometry",B,235),
+        x("Biotechnology",B,210), x("Zoology",B,195), x("Botany",B,190), x("Agriculture",B,200,"agric farming"),
+        x("Fisheries & Aquaculture",B,190), x("Food Science & Technology",B,205), x("Animal Science",B,190), x("Crop Science",B,190),
+        x("Electrical/Electronic Engineering",S,245,"electrical electronics"), x("Chemical Engineering",S,245),
+        x("Petroleum Engineering",S,255,"oil gas"), x("Computer Engineering",S,250), x("Agricultural Engineering",S,215),
+        x("Mechatronics Engineering",S,235), x("Aerospace Engineering",S,235,"aeronautical"),
+        x("Metallurgical & Materials Engineering",S,210), x("Systems Engineering",S,225), x("Architecture",S,240,"architect"),
+        x("Quantity Surveying",S,215), x("Building Technology",S,205,"building"), x("Surveying & Geoinformatics",S,210,"surveying"),
+        x("Software Engineering",S,250,"software developer programming"), x("Cyber Security",S,245,"cybersecurity"),
+        x("Information Technology",S,235,"it"), x("Data Science",S,245), x("Information Systems",S,230),
+        x("Chemistry",["Chemistry","Mathematics","Physics"],200), x("Physics",S,200), x("Mathematics",S,195), x("Statistics",S,200),
+        x("Geology",S,205), x("Industrial Chemistry",["Chemistry","Mathematics","Physics"],200),
+        x("Banking & Finance",C,225,"banker"), x("Business Administration",G,220,"business management"), x("Marketing",G,210),
+        x("Public Administration",G,205), x("Insurance",G,195), x("Sociology",L,195), x("International Relations",L,215,"diplomacy"),
+        x("English Language",L,200,"english studies"), x("Theatre Arts",L,185,"theatre drama"), x("Philosophy",L,185),
+        x("Education (Arts)",L,185,"teaching education"), x("Guidance & Counselling",L,185)
+      );
+    })();
+
+    const ELECTIVE_SUBJECTS = [
+      "Mathematics", "Physics", "Chemistry", "Biology",
+      "Economics", "Government", "Literature-in-English", "Accounting",
+      "Commerce", "Agricultural Science", "Geography", "Christian Religious Studies", "Islamic Studies",
+      "History", "Civic Education", "Computer Studies"
+    ];
+    const SUBJ_KEY = {
+      "Use of English": "english", "Mathematics": "mathematics", "Physics": "physics", "Chemistry": "chemistry", "Biology": "biology",
+      "Economics": "economics", "Government": "government", "Literature-in-English": "literature", "Accounting": "accounting",
+      "Commerce": "commerce", "Agricultural Science": "agriculture", "Geography": "geography", "Christian Religious Studies": "crk",
+      "Islamic Studies": "irk", "History": "history", "Civic Education": "civic", "Computer Studies": "computer"
+    };
+
+    const ALL_SUBJECTS = ["Use of English", ...ELECTIVE_SUBJECTS];
+
+    /*************************************************************************
+     * 2. COMPREHENSIVE 2027 UTME QUESTION BANK (MULTI-SUBJECT & DIFFICULTY)
+     *************************************************************************/
+    const BUILTIN_QUESTIONS = [
+      // --- USE OF ENGLISH (Includes Comprehension Passage, Lexis & Structure, Oral Forms) ---
+      {
+        id: "eng-1",
+        subject: "Use of English",
+        topic: "Comprehension Passage",
+        difficulty: "intermediate",
+        passage: "PASSAGE I: In recent decades, Nigeria's digital economy has witnessed unprecedented expansion, driven largely by youthful ingenuity in fintech, edtech, and creative enterprise. However, infrastructural deficits—most notably erratic power supply and uneven broadband penetration in rural communities—continue to test the resilience of young innovators. Economists argue that sustainable national transformation requires pairing grassroots digital literacy with deliberate investments in clean micro-grids.",
+        stem: "According to the passage, what is the primary factor propelling the growth of Nigeria's digital economy?",
+        options: [
+          "Abundant rural electricity infrastructure",
+          "Youthful innovation in fintech, edtech, and creative sectors",
+          "Foreign government subsidies alone",
+          "Decline in traditional banking regulations"
+        ],
+        answer: 1,
+        explanation: "The passage explicitly states that expansion is 'driven largely by youthful ingenuity in fintech, edtech, and creative enterprise.'"
+      },
+      {
+        id: "eng-2",
+        subject: "Use of English",
+        topic: "Comprehension Passage",
+        difficulty: "intermediate",
+        passage: "PASSAGE I: In recent decades, Nigeria's digital economy has witnessed unprecedented expansion, driven largely by youthful ingenuity in fintech, edtech, and creative enterprise. However, infrastructural deficits—most notably erratic power supply and uneven broadband penetration in rural communities—continue to test the resilience of young innovators. Economists argue that sustainable national transformation requires pairing grassroots digital literacy with deliberate investments in clean micro-grids.",
+        stem: "The word 'unprecedented' as used in the first sentence most nearly means:",
+        options: [
+          "Unpredictable and chaotic",
+          "Never before experienced or matched",
+          "Temporarily delayed",
+          "Legally restricted"
+        ],
+        answer: 1,
+        explanation: "'Unprecedented' means without previous example—never seen or matched at that scale before."
+      },
+      {
+        id: "eng-3",
+        subject: "Use of English",
+        topic: "Concord & Grammar",
+        difficulty: "easy",
+        stem: "Neither the principal nor the teachers _____ aware of the sudden change in the timetable.",
+        options: ["was", "were", "is", "has been"],
+        answer: 1,
+        explanation: "Rule of Proximity in Concord: With 'Neither...nor', the verb agrees with the nearer subject ('teachers' = plural), so 'were' is correct."
+      },
+      {
+        id: "eng-4",
+        subject: "Use of English",
+        topic: "Lexis & Structure (Idioms)",
+        difficulty: "intermediate",
+        stem: "When the auditor arrived unexpectedly, the corrupt cashier realized the game was up. This means the cashier knew that:",
+        options: [
+          "The football match had ended",
+          "His secret scheme had been discovered",
+          "He was going to be promoted",
+          "The office was closing early"
+        ],
+        answer: 1,
+        explanation: "The idiom 'the game is up' means a secret plan or deception has been exposed and can no longer continue."
+      },
+      {
+        id: "eng-5",
+        subject: "Use of English",
+        topic: "Oral Forms (Emphatic Stress)",
+        difficulty: "hard",
+        stem: "Choose the question to which the given sentence is the appropriate answer: 'PrintKay's Tech built the PORTAL last month.'",
+        options: [
+          "Who built the portal last month?",
+          "When did PrintKay's Tech build the portal?",
+          "What did PrintKay's Tech build last month?",
+          "Did PrintKay's Tech destroy the portal last month?"
+        ],
+        answer: 2,
+        explanation: "In JAMB Emphatic Stress, the capitalized word ('PORTAL') receives the focus, so the correct question asks about that exact element ('What...')."
+      },
+      {
+        id: "eng-6",
+        subject: "Use of English",
+        topic: "Oral Forms (Vowel & Consonant Sounds)",
+        difficulty: "hard",
+        stem: "Choose the word that has the SAME consonant sound as the underlined letter(s) in 'couGH':",
+        options: ["though", "plough", "draught", "bough"],
+        answer: 2,
+        explanation: "'gh' in 'cough' is pronounced /f/. Among the options, 'draught' (/drɑːft/) also has the /f/ sound, whereas 'though', 'plough', and 'bough' have silent 'gh'."
+      },
+      {
+        id: "eng-7",
+        subject: "Use of English",
+        topic: "Nearest in Meaning",
+        difficulty: "easy",
+        stem: "The witness gave a lucid account of the incident before the panel.",
+        options: ["vague", "clear and coherent", "biased", "fabricated"],
+        answer: 1,
+        explanation: "'Lucid' means expressed clearly and easy to understand."
+      },
+      {
+        id: "eng-8",
+        subject: "Use of English",
+        topic: "Opposite in Meaning",
+        difficulty: "intermediate",
+        stem: "While the chairman's speech was conciliatory, his deputy's remarks were overtly _____.",
+        options: ["pacifying", "belligerent", "diplomatic", "humble"],
+        answer: 1,
+        explanation: "'Conciliatory' means intended to placate or make peace; its direct antonym is 'belligerent' (hostile and aggressive)."
+      },
+
+      // --- MATHEMATICS ---
+      {
+        id: "mth-1",
+        subject: "Mathematics",
+        topic: "Algebra & Indices",
+        difficulty: "easy",
+        stem: "Solve for x if 2^(2x - 1) = 32.",
+        options: ["2", "3", "2.5", "4"],
+        answer: 1,
+        explanation: "32 = 2^5. Equating exponents: 2x - 1 = 5 → 2x = 6 → x = 3."
+      },
+      {
+        id: "mth-2",
+        subject: "Mathematics",
+        topic: "Calculus (Differentiation)",
+        difficulty: "intermediate",
+        stem: "Find the derivative of y = 3x³ - 4x² + 7x - 9 with respect to x.",
+        options: ["9x² - 8x + 7", "9x² - 4x + 7", "6x² - 8x + 7", "9x³ - 8x² + 7"],
+        answer: 0,
+        explanation: "Using power rule d/dx(ax^n) = n·a·x^(n-1): dy/dx = 9x² - 8x + 7."
+      },
+      {
+        id: "mth-3",
+        subject: "Mathematics",
+        topic: "Matrices & Determinants",
+        difficulty: "hard",
+        stem: "If the matrix A = [[x, 4], [3, x - 1]] is singular, find the positive value of x.",
+        options: ["3", "4", "6", "2"],
+        answer: 1,
+        explanation: "A singular matrix has determinant = 0: x(x - 1) - 12 = 0 → x² - x - 12 = 0 → (x - 4)(x + 3) = 0. Positive value x = 4."
+      },
+      {
+        id: "mth-4",
+        subject: "Mathematics",
+        topic: "Sequence & Series",
+        difficulty: "intermediate",
+        stem: "The 3rd term of an Arithmetic Progression (AP) is 11 and the 7th term is 27. Find the common difference.",
+        options: ["3", "4", "5", "6"],
+        answer: 1,
+        explanation: "T3 = a + 2d = 11; T7 = a + 6d = 27. Subtracting: 4d = 16 → d = 4."
+      },
+      {
+        id: "mth-5",
+        subject: "Mathematics",
+        topic: "Probability",
+        difficulty: "easy",
+        stem: "A fair die is tossed once. What is the probability of obtaining a prime number?",
+        options: ["1/6", "1/3", "1/2", "2/3"],
+        answer: 2,
+        explanation: "Sample space = {1,2,3,4,5,6}. Prime numbers = {2, 3, 5} (3 outcomes). Probability = 3/6 = 1/2."
+      },
+
+      // --- PHYSICS ---
+      {
+        id: "phy-1",
+        subject: "Physics",
+        topic: "Mechanics & Motion",
+        difficulty: "easy",
+        stem: "A car accelerates uniformly from rest at 4 m/s² for 5 seconds. Calculate the distance covered.",
+        options: ["20 m", "40 m", "50 m", "100 m"],
+        answer: 2,
+        explanation: "Using s = ut + ½at² with u = 0: s = 0 + ½(4)(5²) = 2 × 25 = 50 m."
+      },
+      {
+        id: "phy-2",
+        subject: "Physics",
+        topic: "Waves & Optics",
+        difficulty: "intermediate",
+        stem: "A radio wave travels at 3.0 × 10⁸ m/s with a frequency of 100 MHz. Calculate its wavelength.",
+        options: ["0.3 m", "3.0 m", "30 m", "300 m"],
+        answer: 1,
+        explanation: "v = fλ → λ = (3.0 × 10⁸) / (100 × 10⁶) = 3.0 m."
+      },
+      {
+        id: "phy-3",
+        subject: "Physics",
+        topic: "Electricity & Magnetism",
+        difficulty: "hard",
+        stem: "Two resistors of 6 Ω and 3 Ω are connected in parallel, and the combination is connected in series with a 2 Ω resistor across a 12 V battery. Find the total current drawn.",
+        options: ["1.5 A", "2.0 A", "3.0 A", "4.0 A"],
+        answer: 2,
+        explanation: "R_parallel = (6×3)/(6+3) = 2 Ω. R_total = 2 Ω + 2 Ω = 4 Ω. Current I = V/R = 12/4 = 3.0 A."
+      },
+      {
+        id: "phy-4",
+        subject: "Physics",
+        topic: "Modern Physics",
+        difficulty: "intermediate",
+        stem: "The half-life of a radioactive isotope is 4 days. What fraction of the original sample remains undecayed after 12 days?",
+        options: ["1/3", "1/4", "1/8", "1/16"],
+        answer: 2,
+        explanation: "Number of half-lives n = 12 / 4 = 3. Fraction remaining = (1/2)³ = 1/8."
+      },
+
+      // --- CHEMISTRY ---
+      {
+        id: "chm-1",
+        subject: "Chemistry",
+        topic: "Stoichiometry & Gas Laws",
+        difficulty: "easy",
+        stem: "What volume of oxygen at s.t.p. is required to completely burn 2 moles of carbon(II) oxide according to: 2CO(g) + O₂(g) → 2CO₂(g)? (Molar volume = 22.4 dm³)",
+        options: ["11.2 dm³", "22.4 dm³", "44.8 dm³", "67.2 dm³"],
+        answer: 1,
+        explanation: "From the balanced equation, 2 moles of CO react with 1 mole of O₂. 1 mole of O₂ at s.t.p. occupies 22.4 dm³."
+      },
+      {
+        id: "chm-2",
+        subject: "Chemistry",
+        topic: "Organic Chemistry",
+        difficulty: "intermediate",
+        stem: "Which of the following reagents distinguishes an alkyne with a terminal triple bond (like ethyne) from an alkene?",
+        options: ["Bromine water", "Acidified KMnO₄", "Ammoniacal silver trioxonitrate(V)", "Concentrated H₂SO₄"],
+        answer: 2,
+        explanation: "Terminal alkynes react with ammoniacal AgNO₃ to form a whitish-yellow precipitate of silver dicarbide; alkenes do not."
+      },
+      {
+        id: "chm-3",
+        subject: "Chemistry",
+        topic: "Electrochemistry",
+        difficulty: "hard",
+        stem: "Calculate the mass of copper deposited when a current of 2.0 A is passed through CuSO₄ solution for 965 seconds. (Cu = 64, 1F = 96,500 C)",
+        options: ["0.32 g", "0.64 g", "1.28 g", "3.20 g"],
+        answer: 1,
+        explanation: "Q = It = 2 × 965 = 1930 C. Cu²⁺ + 2e⁻ → Cu (2F deposits 64 g). Mass = (1930 × 64) / (2 × 96500) = 0.64 g."
+      },
+
+      // --- BIOLOGY ---
+      {
+        id: "bio-1",
+        subject: "Biology",
+        topic: "Cell Biology & Organelles",
+        difficulty: "easy",
+        stem: "Which cell organelle is primarily responsible for cellular respiration and ATP energy synthesis?",
+        options: ["Ribosome", "Mitochondrion", "Golgi apparatus", "Lysosome"],
+        answer: 1,
+        explanation: "The mitochondrion is the powerhouse of eukaryotic cells where aerobic respiration produces ATP."
+      },
+      {
+        id: "bio-2",
+        subject: "Biology",
+        topic: "Genetics & Heredity",
+        difficulty: "intermediate",
+        stem: "If both parents are heterozygous carriers for sickle-cell trait (HbA HbS), what is the probability that their child will have sickle-cell anaemia (HbS HbS)?",
+        options: ["0%", "25%", "50%", "75%"],
+        answer: 1,
+        explanation: "Crossing HbA HbS × HbA HbS yields genotypes: 1 HbA HbA : 2 HbA HbS : 1 HbS HbS. Thus 1/4 = 25%."
+      },
+      {
+        id: "bio-3",
+        subject: "Biology",
+        topic: "Ecology & Biomes",
+        difficulty: "hard",
+        stem: "In a mangrove swamp ecosystem in the Niger Delta, breathing roots that grow vertically upward above waterlogged mud are known as:",
+        options: ["Haustoria", "Pneumatophores", "Prop roots", "Rhizoids"],
+        answer: 1,
+        explanation: "Pneumatophores are specialized aerial breathing roots found in mangrove trees (such as Avicennia) for gaseous exchange."
+      },
+
+      // --- ECONOMICS ---
+      {
+        id: "eco-1",
+        subject: "Economics",
+        topic: "Demand & Elasticity",
+        difficulty: "easy",
+        stem: "When the price of a commodity rises by 10% and the quantity demanded falls by 25%, the demand is said to be:",
+        options: ["Unitarily elastic", "Price elastic", "Price inelastic", "Perfectly inelastic"],
+        answer: 1,
+        explanation: "PED = %ΔQd / %ΔP = 25% / 10% = 2.5 (> 1), which indicates elastic demand."
+      },
+      {
+        id: "eco-2",
+        subject: "Economics",
+        topic: "Money & Banking",
+        difficulty: "intermediate",
+        stem: "Which monetary policy instrument does the Central Bank of Nigeria (CBN) use when it buys government treasury bills from commercial banks to increase liquidity?",
+        options: ["Moral suasion", "Open Market Operations (OMO)", "Special deposits", "Cash reserve ratio"],
+        answer: 1,
+        explanation: "Buying and selling government securities on the open market to regulate money supply is Open Market Operations (OMO)."
+      },
+
+      // --- GOVERNMENT ---
+      {
+        id: "gov-1",
+        subject: "Government",
+        topic: "Nigerian Constitutional Development",
+        difficulty: "easy",
+        stem: "Which Nigerian constitution first introduced the elective principle in 1922?",
+        options: ["Richards Constitution", "Clifford Constitution", "Macpherson Constitution", "Lyttleton Constitution"],
+        answer: 1,
+        explanation: "The Sir Hugh Clifford Constitution of 1922 introduced the elective principle (3 seats for Lagos, 1 for Calabar)."
+      },
+      {
+        id: "gov-2",
+        subject: "Government",
+        topic: "Pre-Colonial Administration",
+        difficulty: "intermediate",
+        stem: "In the pre-colonial Oyo Empire, which council of seven kingmakers had the constitutional authority to ask a tyrannical Alaafin to commit suicide?",
+        options: ["Ogboni Cult", "Oyo Mesi", "Eso Guards", "Ekpe Society"],
+        answer: 1,
+        explanation: "The Oyo Mesi, led by the Bashorun, checked the power of the Alaafin and could present an empty calabash to reject him."
+      },
+
+      // --- LITERATURE-IN-ENGLISH ---
+      {
+        id: "lit-1",
+        subject: "Literature-in-English",
+        topic: "Literary Appreciation & Devices",
+        difficulty: "easy",
+        stem: "'The thunderous silence in the courtroom made everyone shiver.' The figure of speech illustrated in 'thunderous silence' is:",
+        options: ["Simile", "Oxymoron", "Euphemism", "Personification"],
+        answer: 1,
+        explanation: "An oxymoron places two directly contradictory terms ('thunderous' and 'silence') side by side for dramatic effect."
+      },
+      {
+        id: "lit-2",
+        subject: "Literature-in-English",
+        topic: "Drama & Poetic Forms",
+        difficulty: "intermediate",
+        stem: "A fourteen-line poem written in iambic pentameter with a strict rhyme scheme is called a:",
+        options: ["Ballad", "Sonnet", "Elegy", "Ode"],
+        answer: 1,
+        explanation: "A sonnet consists of 14 lines in iambic pentameter (commonly Shakespearean or Petrarchan)."
+      },
+
+      // --- ACCOUNTING ---
+      {
+        id: "acc-1",
+        subject: "Accounting",
+        topic: "Final Accounts & Adjustments",
+        difficulty: "easy",
+        stem: "Which accounting concept states that revenue should be recognized when earned rather than when cash is actually received?",
+        options: ["Prudence concept", "Accrual concept", "Dual aspect concept", "Going concern concept"],
+        answer: 1,
+        explanation: "The Accrual Concept matches revenues earned against expenses incurred within the same accounting period regardless of cash movement."
+      },
+      {
+        id: "acc-2",
+        subject: "Accounting",
+        topic: "Control Accounts",
+        difficulty: "intermediate",
+        stem: "Returns inwards from credit customers are posted to the Sales Ledger Control Account on the:",
+        options: ["Debit side", "Credit side", "Suspense side", "Balance sheet only"],
+        answer: 1,
+        explanation: "Returns inwards reduce total trade receivables (debtors), so they are credited to the Sales Ledger Control Account."
+      }
+    ];
+
+    /*************************************************************************
+     * 3. 2027 JAMB SYLLABUS STUDY NOTES DATABASE
+     *************************************************************************/
+    const SYLLABUS_NOTES = [
+      {
+        subject: "Use of English",
+        topic: "Emphatic Stress & Oral Forms",
+        tag: "High-Yield 15 Marks",
+        summary: "In UTME Oral English, emphatic stress tests which word in a statement carries contrast. The correct question option will ALWAYS omit or replace the capitalized word while keeping the rest of the sentence intact.",
+        formula: "Rule: Capitalized Word in Statement ≠ Word in Correct Question Option.",
+        trap: "Exam Trap: Do not pick a question that repeats the capitalized word verbatim!"
+      },
+      {
+        subject: "Use of English",
+        topic: "Concord & Proximity Rules",
+        tag: "Grammar Core",
+        summary: "When two subjects are joined by 'neither...nor' or 'either...or', the verb agrees with the subject closest to it. Conversely, 'as well as', 'together with', and 'in addition to' follow the FIRST subject.",
+        formula: "A + as well as + B → Verb agrees with A. Neither A nor B → Verb agrees with B.",
+        trap: "Exam Trap: 'The lecturer, together with his students, IS (not are) here.'"
+      },
+      {
+        subject: "Mathematics",
+        topic: "Differential & Integral Calculus",
+        tag: "Guaranteed 4–6 Qs",
+        summary: "JAMB routinely tests turning points (dy/dx = 0), gradients of tangents/normals, and definite integrals for area under curves.",
+        formula: "If y = axⁿ, dy/dx = n·a·xⁿ⁻¹ | ∫xⁿ dx = xⁿ⁺¹/(n+1) + C (n ≠ -1)",
+        trap: "Exam Trap: Remember to convert √x to x^(1/2) and 1/x² to x⁻² before differentiating."
+      },
+      {
+        subject: "Physics",
+        topic: "Electricity, Resistors & Capacitors",
+        tag: "Calculation Core",
+        summary: "Resistors in series add directly (R = R₁ + R₂), whereas capacitors in series add reciprocally (1/C = 1/C₁ + 1/C₂). Never confuse the two!",
+        formula: "Power P = IV = I²R = V²/R | Energy E = ½CV² = ½QV",
+        trap: "Exam Trap: Always convert microfarads (μF) to Farads (× 10⁻⁶) before substituting."
+      },
+      {
+        subject: "Chemistry",
+        topic: "Stoichiometry, Electrolysis & Organic Tests",
+        tag: "Distinction Pillar",
+        summary: "Master Faraday's First & Second Laws (Q = It; 1 Faraday = 96,500 C deposits 1 mole of univalent ions) and functional group qualitative tests.",
+        formula: "Mass m = (I · t · Molar Mass) / (n · 96500)",
+        trap: "Exam Trap: For divalent ions like Cu²⁺ or Ca²⁺, n = 2 (2 Faradays per mole)."
+      },
+      {
+        subject: "Biology",
+        topic: "Genetics, Ecology & Nigerian Biomes",
+        tag: "Syllabus Pillar",
+        summary: "Focus on Mendelian monohybrid/dihybrid ratios (3:1 and 9:3:3:1), blood group inheritance (ABO co-dominance), and adaptations in Mangrove, Rainforest, and Savanna zones.",
+        formula: "Genotypic Ratio (Monohybrid) = 1:2:1 | Phenotypic Ratio = 3:1",
+        trap: "Exam Trap: Blood group O is recessive (ii), while A and B are co-dominant (IᴬIᴮ)."
+      },
+      {
+        subject: "Economics",
+        topic: "Elasticity, Market Structures & CBN Policy",
+        tag: "Core Theory",
+        summary: "Understand Price Elasticity of Demand (PED), Perfect Competition vs Monopoly, and Central Bank monetary tools (OMO, Bank Rate, Cash Reserve Ratio).",
+        formula: "PED = (% Change in Qty Demanded) / (% Change in Price)",
+        trap: "Exam Trap: During inflation, CBN SELLS securities via OMO to mop up excess cash."
+      },
+      {
+        subject: "Government",
+        topic: "Nigerian Constitutional History (1922–1999)",
+        tag: "Must-Know Dates",
+        summary: "Clifford (1922: Elective Principle), Richards (1946: Regionalism), Macpherson (1951: Central Legislature), Lyttleton (1954: True Federalism).",
+        formula: "1922 Elective → 1946 Regionalism → 1954 Federalism → 1963 Republican",
+        trap: "Exam Trap: Lyttleton Constitution (1954) established true federalism, not Richards."
+      }
+    ];
+
+    /*************************************************************************
+     * 4. APPLICATION STATE & LOCALSTORAGE PERSISTENCE
+     *************************************************************************/
+    const STORAGE_KEYS = {
+      USER: "kb_jamb_2027_user",
+      HISTORY: "kb_jamb_2027_history",
+      CUSTOM_QS: "kb_jamb_2027_custom_qs",
+      API_CFG: "kb_jamb_2027_api_cfg",
+      ADMIN_USERS: "kb_jamb_2027_admin_users"
+    };
+
+    let state = {
+      currentView: "dashboard",
+      user: {
+        name: "ADEBAYO CHINEDU",
+        regNo: "2027901482KB",
+        email: "chinedu.adebayo@utme2027.ng",
+        course: "Medicine & Surgery",
+        passport: "https://placehold.co/160x190/10B981/FFFFFF?text=UTME+2027"
+      },
+      examConfig: {
+        difficulty: "intermediate"
+      },
+      drillConfig: {
+        difficulty: "intermediate"
+      },
+      activeSession: null, // Holds live exam or 20-question drill state
+      timerInterval: null,
+      cbtPaperTheme: false,
+      lastResult: null,
+      chartInstance: null
+    };
+
+    /* ---- AUTH / SESSION ---- */
+    const CFG = {
+      GOOGLE_REVIEW_URL: "https://www.google.com/search?q=Printkay%27s+Digital+Enterprise+reviews", // TODO: replace with your Google Business "write a review" link
+      TIKTOK_URL: "https://www.tiktok.com/@printkaysdigitalenterprise",
+      WA_URL: "https://wa.me/2349020730693",
+      ALOC_TOKEN: "",                       // optional: bake your ALOC AccessToken here (or set it in the Admin panel)
+      ALOC_BASE: "https://questions.aloc.com.ng/api/v2",
+      SYNC_EVERY_HOURS: 12
+    };
+    const KEY_ACCTS = "kb_jamb_2027_accounts", KEY_SESSION = "kb_jamb_2027_session", KEY_RATINGS = "kb_jamb_2027_ratings", KEY_LIVEQ = "kb_jamb_2027_live_questions";
+    const HIST_BASE = STORAGE_KEYS.HISTORY, USER_BASE = STORAGE_KEYS.USER;
+    const jread = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
+    const SESSION = jread(KEY_SESSION, null);
+    const AUTH_OK = !!(SESSION && SESSION.email);
+    if (!AUTH_OK) { location.replace("login.html"); }
+    const SESSION_ROLE = AUTH_OK ? SESSION.role : null;
+    if (AUTH_OK) {
+      STORAGE_KEYS.HISTORY = HIST_BASE + ":" + SESSION.email;
+      STORAGE_KEYS.USER = USER_BASE + ":" + SESSION.email;
+      const acct = jread(KEY_ACCTS, {})[SESSION.email];
+      if (SESSION_ROLE === "admin") state.user = { ...state.user, name: "ADMINISTRATOR", email: SESSION.email, regNo: SESSION.email };
+      else if (acct) state.user = { name: acct.name, regNo: acct.email, email: acct.email, course: acct.course || "", passport: acct.passport || "https://placehold.co/160x190/10B981/FFFFFF?text=PASSPORT" };
+      else { localStorage.removeItem(KEY_SESSION); location.replace("login.html"); }
+    }
+    function logout() { localStorage.removeItem(KEY_SESSION); location.replace("login.html"); }
+    function syncAccount() {
+      if (SESSION_ROLE === "admin") return;
+      const a = jread(KEY_ACCTS, {});
+      if (!a[SESSION.email]) return;
+      Object.assign(a[SESSION.email], { name: state.user.name, regNo: state.user.regNo, course: state.user.course, passport: state.user.passport });
+      try { localStorage.setItem(KEY_ACCTS, JSON.stringify(a)); } catch (e) { showToast("Storage full — passport not synced.", "amber"); }
+    }
+    function getAdminUsers() {
+      const stored = jread(STORAGE_KEYS.ADMIN_USERS, SEED_CANDIDATES), have = new Set(stored.map(u => u.regNo));
+      const extra = Object.values(jread(KEY_ACCTS, {})).filter(a => !have.has(a.email)).map(a => {
+        const h = jread(HIST_BASE + ":" + a.email, []).filter(r => r.mode === "exam");
+        return { name: a.name, regNo: a.email, course: a.course || "—", status: h.length ? "Active" : "Idle", highestScore: h.length ? Math.max(...h.map(r => r.totalScore)) : 0, lastActive: h.length ? h[0].date : "Registered", passport: a.passport || "https://placehold.co/80x80/10B981/FFFFFF?text=" + encodeURIComponent((a.name || "?")[0]) };
+      });
+      return [...extra, ...stored];
+    }
+
+    // Seed realistic candidate cohort for the Executive Admin Dashboard
+    const SEED_CANDIDATES = [
+];
+
+    /*************************************************************************
+     * 5. INITIALIZATION & UI HYDRATION
+     *************************************************************************/
+    window.addEventListener("DOMContentLoaded", () => {
+      if (!AUTH_OK) return;
+      loadPersistedState();
+      populateCourseAndSubjectSelectors();
+      hydrateUserUI();
+      renderDashboardStats();
+      renderSyllabusTopics();
+      setupGlobalKeyboardShortcuts();
+      initExtras();
+      lucide.createIcons();
+      if (SESSION_ROLE === "admin" || location.hash === "#admin") navigateTo("admin");
+      syncLiveQuestions(false);
+    });
+
+    function initExtras() {
+      if (SESSION_ROLE !== "admin") document.querySelectorAll('[onclick^="openAdminGate"]').forEach(b => b.remove());
+      renderUtmeDates();
+      document.getElementById("cf-list").innerHTML = COURSES_DB.map(c => `<option value="${escapeHtml(c.name)}">`).join("");
+      ["results", "study"].forEach(ctx => { const el = document.getElementById("rate-slot-" + ctx); if (el) el.innerHTML = rateCardHTML(ctx); });
+      window.addEventListener("beforeunload", e => { if (state.activeSession) { e.preventDefault(); e.returnValue = ""; } });
+    }
+
+    function loadPersistedState() {
+      try {
+        const savedUser = JSON.parse(localStorage.getItem(STORAGE_KEYS.USER));
+        if (savedUser) state.user = { ...state.user, ...savedUser };
+
+        const savedCfg = JSON.parse(localStorage.getItem(STORAGE_KEYS.API_CFG));
+        if (savedCfg) {
+          document.getElementById("cfg-aloc-token").value = savedCfg.alocToken || "";
+          document.getElementById("cfg-gemini-key").value = savedCfg.geminiKey || "";
+        }
+
+        if (!localStorage.getItem(STORAGE_KEYS.ADMIN_USERS)) {
+          localStorage.setItem(STORAGE_KEYS.ADMIN_USERS, JSON.stringify(SEED_CANDIDATES));
+        }
+      } catch (e) {
+        console.warn("State hydration fallback:", e);
+      }
+    }
+
+    function populateCourseAndSubjectSelectors() {
+      const courseSelects = [
+        document.getElementById("exam-course-select"),
+        document.getElementById("prof-course")
+      ];
+      courseSelects.forEach(sel => {
+        if (!sel) return;
+        sel.innerHTML = COURSES_DB.map(c =>
+          `<option value="${c.name}" ${c.name === state.user.course ? "selected" : ""}>${c.name} (Est. Cut-off: ${c.cutoff})</option>`
+        ).join("");
+        sel.insertAdjacentHTML("afterbegin", `<option value="" ${state.user.course ? "" : "selected"}>— Select your course —</option>`);
+      });
+
+      // Elective dropdowns for Full Exam
+      ["exam-sub-2", "exam-sub-3", "exam-sub-4"].forEach((id, idx) => {
+        const el = document.getElementById(id);
+        el.innerHTML = ELECTIVE_SUBJECTS.map(sub => `<option value="${sub}">${sub}</option>`).join("");
+      });
+      handleCourseChange(state.user.course, "exam");
+
+      // Drill subject dropdown
+      const drillSub = document.getElementById("drill-subject-select");
+      drillSub.innerHTML = ALL_SUBJECTS.map(sub => `<option value="${sub}">${sub}</option>`).join("");
+      populateDrillTopics();
+
+      // Study Hub subject filter
+      const studyFilter = document.getElementById("study-subject-filter");
+      studyFilter.innerHTML = `<option value="ALL">All 2027 Subjects</option>` +
+        ALL_SUBJECTS.map(sub => `<option value="${sub}">${sub}</option>`).join("");
+
+      // Admin custom question subject dropdown
+      const cqSub = document.getElementById("cq-subject");
+      if (cqSub) {
+        cqSub.innerHTML = ALL_SUBJECTS.map(sub => `<option value="${sub}">${sub}</option>`).join("");
+      }
+    }
+
+    function handleCourseChange(courseName, context) {
+      const courseObj = COURSES_DB.find(c => c.name === courseName);
+      if (!courseObj) {
+        const note = document.getElementById("exam-course-note");
+        if (note) note.textContent = "Choose any 3 subjects, or pick your course in the Course Finder to auto-fill the approved combination.";
+        return;
+      }
+      if (context === "exam") {
+        document.getElementById("exam-sub-2").value = courseObj.subjects[1];
+        document.getElementById("exam-sub-3").value = courseObj.subjects[2];
+        document.getElementById("exam-sub-4").value = courseObj.subjects[3];
+        document.getElementById("exam-course-note").innerHTML =
+          `Approved UTME Combo: <span class="text-emerald-400 font-semibold">${courseObj.subjects.join(", ")}</span>`;
+      }
+    }
+
+    function populateDrillTopics() {
+      const subject = document.getElementById("drill-subject-select").value;
+      const bank = getFullQuestionBank();
+      const topics = [...new Set(bank.filter(q => q.subject === subject).map(q => q.topic))];
+      const topicSel = document.getElementById("drill-topic-select");
+      topicSel.innerHTML = `<option value="ALL">All ${subject} Topics (20 Questions)</option>` +
+        topics.map(t => `<option value="${t}">${t}</option>`).join("");
+    }
+
+    function setDifficulty(mode, level) {
+      if (mode === "exam") {
+        state.examConfig.difficulty = level;
+        document.querySelectorAll(".diff-btn-exam").forEach(btn => {
+          const isSelected = btn.dataset.diff === level;
+          btn.className = isSelected
+            ? "diff-btn-exam py-3 px-3 rounded-xl border-2 border-emerald-500 bg-emerald-500/15 text-xs font-bold text-emerald-300 transition"
+            : "diff-btn-exam py-3 px-3 rounded-xl border border-white/15 bg-obsidian-800 text-xs font-bold text-gray-300 hover:border-emerald-400 transition";
+        });
+      } else {
+        state.drillConfig.difficulty = level;
+        document.querySelectorAll(".diff-btn-drill").forEach(btn => {
+          const isSelected = btn.dataset.diff === level;
+          btn.className = isSelected
+            ? "diff-btn-drill py-3 px-4 rounded-xl border-2 border-amber-400 bg-amber-500/15 text-xs font-bold text-amber-300 transition"
+            : "diff-btn-drill py-3 px-4 rounded-xl border border-white/15 bg-obsidian-800 text-xs font-bold text-gray-300 transition";
+        });
+      }
+    }
+
+    /*************************************************************************
+     * 6. NAVIGATION & VIEW CONTROLLER
+     *************************************************************************/
+    function navigateTo(viewId) {
+      // Prevent accidental navigation away from active full exam
+      if (state.currentView === "cbt-arena" && state.activeSession && viewId !== "cbt-arena") {
+        showToast("Finish or submit your active CBT session before leaving the hall.", "amber");
+        return;
+      }
+
+      if (viewId === "admin" && SESSION_ROLE !== "admin") { showToast("Admin access required.", "rose"); return; }
+      state.currentView = viewId;
+      document.querySelectorAll(".view-section").forEach(sec => sec.classList.add("hidden"));
+      const target = document.getElementById(`view-${viewId}`);
+      if (target) target.classList.remove("hidden");
+
+      // Toggle global chrome for authentic full-screen CBT hall
+      const isCbt = viewId === "cbt-arena";
+      document.getElementById("main-navbar").classList.toggle("hidden", isCbt);
+      document.getElementById("main-footer").classList.toggle("hidden", isCbt);
+
+      // Update active nav pills
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        const active = btn.dataset.nav === viewId;
+        btn.className = active
+          ? "nav-btn px-3.5 py-2 rounded-xl text-sm font-medium transition flex items-center gap-2 text-emerald-400 bg-emerald-500/10 border border-emerald-500/20"
+          : "nav-btn px-3.5 py-2 rounded-xl text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 transition flex items-center gap-2";
+      });
+
+      if (viewId === "dashboard") renderDashboardStats();
+      if (viewId === "admin") renderAdminDashboard();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      lucide.createIcons();
+    }
+
+    function toggleMobileNav() {
+      document.getElementById("mobile-nav-menu").classList.toggle("hidden");
+    }
+
+    /*************************************************************************
+     * 7. HYBRID QUESTION BANK & LIVE ALOC API FETCHER
+     *************************************************************************/
+    function getFullQuestionBank() {
+      let custom = [];
+      try {
+        custom = JSON.parse(localStorage.getItem(STORAGE_KEYS.CUSTOM_QS)) || [];
+      } catch (e) {}
+      return [...custom, ...BUILTIN_QUESTIONS];
+    }
+
+    // Maps our clean subject names to ALOC API query slugs
+    const ALOC_SUBJECT_MAP = {
+      "Use of English": "english",
+      "Mathematics": "mathematics",
+      "Physics": "physics",
+      "Chemistry": "chemistry",
+      "Biology": "biology",
+      "Economics": "economics",
+      "Government": "government",
+      "Literature-in-English": "literature",
+      "Accounting": "accounting"
+    };
+
+    /* ---- LIVE EDUCATIONAL API (ALOC): fetch -> normalise -> cache -> merge ---- */
+    function alocToken() { return CFG.ALOC_TOKEN || (jread(STORAGE_KEYS.API_CFG, {}).alocToken || ""); }
+    function getLiveQuestions(subject, difficulty) {
+      return (jread(KEY_LIVEQ, { data: {} }).data[subject] || []).map(q => ({ ...q, difficulty }));
+    }
+    function mapAloc(item, subject) {
+      const o = item && item.option || {};
+      const opts = ["a", "b", "c", "d"].map(k => o[k] == null ? "" : String(o[k]).replace(/<[^>]*>/g, "").trim());
+      const ans = ["a", "b", "c", "d"].indexOf(String(item && item.answer || "").toLowerCase());
+      const stem = String(item && item.question || "").replace(/<[^>]*>/g, "").trim();
+      if (!stem || ans < 0 || opts.some(x => !x)) return null;
+      return { id: "aloc-" + (item.id || stem.slice(0, 24)), subject, topic: item.section || "Live Past Questions", difficulty: "intermediate",
+        passage: item.section && /passage/i.test(item.section) ? "" : undefined, stem, options: opts, answer: ans,
+        explanation: String(item.solution || "").replace(/<[^>]*>/g, "").trim() || `Correct option is ${"ABCD"[ans]} per past-question marking scheme.` };
+    }
+    async function syncLiveQuestions(force) {
+      const token = alocToken();
+      if (!token) { if (force) showToast("Add your ALOC AccessToken in Admin → API keys first.", "amber"); return; }
+      const cache = jread(KEY_LIVEQ, { at: 0, data: {} });
+      if (!force && Date.now() - cache.at < CFG.SYNC_EVERY_HOURS * 3600e3) return;
+      if (!navigator.onLine) { if (force) showToast("You're offline — using saved questions.", "amber"); return; }
+      let added = 0, failed = 0;
+      for (const subject of Object.keys(ALOC_SUBJECT_MAP)) {
+        const seen = new Map((cache.data[subject] || []).map(q => [q.stem, q]));
+        for (let r = 0; r < 3; r++) {                      // each call returns a batch of random questions
+          try {
+            const resp = await fetch(`${CFG.ALOC_BASE}/m?subject=${ALOC_SUBJECT_MAP[subject]}`, { headers: { AccessToken: token, Accept: "application/json" } });
+            if (!resp.ok) { failed++; break; }
+            const payload = await resp.json();
+            (Array.isArray(payload.data) ? payload.data : []).forEach(it => { const q = mapAloc(it, subject); if (q && !seen.has(q.stem)) { seen.set(q.stem, q); added++; } });
+          } catch (e) { failed++; break; }
+        }
+        cache.data[subject] = [...seen.values()].slice(-300);
+      }
+      cache.at = Date.now();
+      try { localStorage.setItem(KEY_LIVEQ, JSON.stringify(cache)); } catch (e) { showToast("Storage full — live questions not cached.", "amber"); }
+      if (force || added) showToast(failed && !added ? "Live bank unreachable — check token/connection." : `Live bank updated: +${added} new questions.`, failed && !added ? "rose" : "emerald");
+      populateDrillTopics();
+    }
+
+    async function fetchQuestionsForSubject(subject, count, difficulty, topic = "ALL") {
+      await ensureBank().catch(() => {});
+      const key = SUBJ_KEY[subject];
+      const bigBank = key ? await DB.by(key).catch(() => []) : [];
+      const curated = getFullQuestionBank().filter(q => q.subject === subject);   // passages, admin-added and hand-written questions
+      const topicQs = topic !== "ALL" ? curated.filter(q => q.topic === topic) : [];
+      const seenKey = "kb_qbank_seen:" + SESSION.email, seen = jread(seenKey, {}), done = new Set(seen[subject] || []);
+      const qid = q => q.id || q.stem, stems = new Set(), uniq = [];
+      [...topicQs, ...shuffleArray([...bigBank, ...getLiveQuestions(subject, difficulty), ...curated])]
+        .forEach(q => { if (!stems.has(q.stem)) { stems.add(q.stem); uniq.push(q); } });
+      const unseen = uniq.filter(q => !done.has(qid(q)));
+      const isTopic = q => topicQs.includes(q);
+      const ordered = [...unseen.filter(isTopic), ...unseen.filter(q => !isTopic(q)), ...uniq.filter(q => done.has(qid(q)))];
+      const picked = ordered.slice(0, count);                       // never repeats inside one session
+      if (unseen.length < count) seen[subject] = [];                // subject exhausted: start a new cycle
+      seen[subject] = [...(seen[subject] || []), ...picked.map(qid)].slice(-3000);
+      try { localStorage.setItem(seenKey, JSON.stringify(seen)); } catch (e) {}
+      return picked.map((t, i) => ({ ...t, subject, topic: t.topic || "General Practice", difficulty: t.difficulty || difficulty, instanceId: `${subject}-${i + 1}`, qNum: i + 1 }));
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    /*************************************************************************
+     * 8. CBT EXAM & 20-QUESTION DRILL SESSION ENGINE
+     *************************************************************************/
+    async function launchSession(mode) {
+      showToast(mode === "exam" ? "Preparing 2027 UTME CBT Exam Hall..." : "Loading 20-Question Practice Drill...", "emerald");
+
+      if (mode === "exam") {
+        const sub2 = document.getElementById("exam-sub-2").value;
+        const sub3 = document.getElementById("exam-sub-3").value;
+        const sub4 = document.getElementById("exam-sub-4").value;
+        const uniqueSubs = new Set(["Use of English", sub2, sub3, sub4]);
+        if (uniqueSubs.size < 4) {
+          showToast("Please select 3 distinct elective subjects alongside Use of English.", "rose");
+          return;
+        }
+
+        const isExpress = document.getElementById("exam-length-mode").value === "express";
+        const engCount = isExpress ? 10 : 60;
+        const elecCount = isExpress ? 10 : 40;
+        const durationSeconds = isExpress ? 30 * 60 : 120 * 60;
+        const diff = state.examConfig.difficulty;
+
+        const subjectsList = ["Use of English", sub2, sub3, sub4];
+        const subjectData = {};
+        for (let i = 0; i < subjectsList.length; i++) {
+          const sName = subjectsList[i];
+          const qCount = i === 0 ? engCount : elecCount;
+          const qs = await fetchQuestionsForSubject(sName, qCount, diff);
+          if (!qs.length) { showToast(`No questions available for ${sName} yet.`, "rose"); return; }
+          subjectData[sName] = {
+            questions: qs,
+            answers: new Array(qs.length).fill(null),
+            flagged: new Array(qs.length).fill(false)
+          };
+        }
+
+        state.activeSession = {
+          mode: "exam",
+          difficulty: diff,
+          isExpress,
+          subjects: subjectsList,
+          activeSubject: "Use of English",
+          activeIndex: 0,
+          data: subjectData,
+          remainingSeconds: durationSeconds,
+          totalSeconds: durationSeconds,
+          instantFeedback: false
+        };
+      } else {
+        // 20-Question Rapid Drill Mode
+        const subject = document.getElementById("drill-subject-select").value;
+        const topic = document.getElementById("drill-topic-select").value;
+        const diff = state.drillConfig.difficulty;
+        const instantFeedback = document.getElementById("drill-instant-feedback").checked;
+
+        const qs = await fetchQuestionsForSubject(subject, 20, diff, topic);
+        if (!qs.length) { showToast(`No questions available for ${subject} yet.`, "rose"); return; }
+        state.activeSession = {
+          mode: "drill",
+          difficulty: diff,
+          subjects: [subject],
+          activeSubject: subject,
+          activeIndex: 0,
+          data: {
+            [subject]: {
+              questions: qs,
+              answers: new Array(qs.length).fill(null),
+              flagged: new Array(qs.length).fill(false)
+            }
+          },
+          remainingSeconds: 20 * 60,
+          totalSeconds: 20 * 60,
+          instantFeedback
+        };
+      }
+
+      // Hydrate CBT Header
+      document.getElementById("cbt-passport-img").src = state.user.passport;
+      document.getElementById("cbt-candidate-name").textContent = state.user.name;
+      document.getElementById("cbt-reg-no").textContent = state.user.regNo;
+      document.getElementById("cbt-mode-badge").textContent = mode === "exam" ? "UTME 400-MARK CBT" : "20-Q RAPID DRILL";
+      document.getElementById("cbt-diff-label").textContent = state.activeSession.difficulty;
+      document.getElementById("cbt-ask-kay-btn").classList.toggle("hidden", mode === "exam");
+
+      renderCbtSubjectTabs();
+      renderCurrentCbtQuestion();
+      startSessionTimer();
+      navigateTo("cbt-arena");
+    }
+
+    function renderCbtSubjectTabs() {
+      const container = document.getElementById("cbt-subject-tabs");
+      const sess = state.activeSession;
+      container.innerHTML = sess.subjects.map(sub => {
+        const isActive = sub === sess.activeSubject;
+        const shortName = sub === "Use of English" ? "Use of English" : sub === "Literature-in-English" ? "Literature" : sub;
+        return `
+          <button onclick="switchCbtSubject('${sub}')" class="px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition ${
+            isActive
+              ? "bg-emerald-500 text-obsidian-950 shadow"
+              : "bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10"
+          }">
+            ${shortName}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function switchCbtSubject(subjectName) {
+      if (!state.activeSession) return;
+      state.activeSession.activeSubject = subjectName;
+      state.activeSession.activeIndex = 0;
+      renderCbtSubjectTabs();
+      renderCurrentCbtQuestion();
+    }
+
+    function renderCurrentCbtQuestion() {
+      const sess = state.activeSession;
+      if (!sess) return;
+      const subObj = sess.data[sess.activeSubject];
+      const idx = sess.activeIndex;
+      const q = subObj.questions[idx];
+      const chosen = subObj.answers[idx];
+      const isFlagged = subObj.flagged[idx];
+
+      // Comprehension Passage Split Pane
+      const passageBox = document.getElementById("cbt-passage-box");
+      if (q.passage) {
+        passageBox.classList.remove("hidden");
+        document.getElementById("cbt-passage-text").textContent = q.passage;
+      } else {
+        passageBox.classList.add("hidden");
+      }
+
+      document.getElementById("cbt-q-number").textContent = `Question ${idx + 1} of ${subObj.questions.length}`;
+      document.getElementById("cbt-q-topic").textContent = `• ${q.topic}`;
+      document.getElementById("cbt-q-stem").textContent = q.stem;
+
+      // Flag button state
+      const flagBtn = document.getElementById("cbt-flag-btn");
+      flagBtn.className = isFlagged
+        ? "px-3 py-1 rounded-lg bg-amber-500 text-obsidian-950 text-xs font-bold flex items-center gap-1.5 transition"
+        : "px-3 py-1 rounded-lg bg-white/5 hover:bg-amber-500/20 border border-white/10 text-xs font-semibold text-amber-400 flex items-center gap-1.5 transition";
+
+      // Render Options A, B, C, D
+      const letters = ["A", "B", "C", "D"];
+      const optContainer = document.getElementById("cbt-options-container");
+      optContainer.innerHTML = q.options.map((optText, oIdx) => {
+        const isSelected = chosen === oIdx;
+        let extraClass = isSelected
+          ? "cbt-option-selected border-2 border-emerald-500 bg-emerald-500/15 text-white"
+          : "cbt-option border border-white/10 bg-obsidian-800/70 hover:border-emerald-500/50 text-gray-200";
+
+        // Highlight right/wrong in Drill Instant Feedback mode
+        if (sess.mode === "drill" && sess.instantFeedback && chosen !== null) {
+          if (oIdx === q.answer) {
+            extraClass = "border-2 border-emerald-400 bg-emerald-500/20 text-emerald-200";
+          } else if (isSelected && oIdx !== q.answer) {
+            extraClass = "border-2 border-rose-500 bg-rose-500/20 text-rose-200";
+          }
+        }
+
+        return `
+          <button type="button" onclick="selectOption(${oIdx})" class="w-full text-left p-3.5 sm:p-4 rounded-2xl transition flex items-start gap-3.5 ${extraClass}">
+            <span class="w-7 h-7 rounded-lg shrink-0 flex items-center justify-center font-mono text-xs font-extrabold ${
+              isSelected ? "bg-emerald-500 text-obsidian-950" : "bg-white/10 text-gray-300"
+            }">${letters[oIdx]}</span>
+            <span class="text-sm sm:text-base pt-0.5 leading-snug">${escapeHtml(optText)}</span>
+          </button>
+        `;
+      }).join("");
+
+      // Drill Instant Feedback Banner
+      const feedbackBox = document.getElementById("cbt-drill-feedback");
+      if (sess.mode === "drill" && sess.instantFeedback && chosen !== null) {
+        feedbackBox.classList.remove("hidden");
+        const isCorrect = chosen === q.answer;
+        document.getElementById("cbt-drill-verdict").innerHTML = isCorrect
+          ? `<span class="text-emerald-400">✓ Spot on! Option ${letters[q.answer]} is correct.</span>`
+          : `<span class="text-rose-400">✗ Not quite. Correct answer is Option ${letters[q.answer]}.</span>`;
+        document.getElementById("cbt-drill-short-exp").textContent = q.explanation;
+      } else {
+        feedbackBox.classList.add("hidden");
+      }
+
+      renderPaletteGrid();
+      lucide.createIcons();
+    }
+
+    function selectOption(optionIndex) {
+      const sess = state.activeSession;
+      if (!sess) return;
+      const subObj = sess.data[sess.activeSubject];
+      subObj.answers[sess.activeIndex] = optionIndex;
+      renderCurrentCbtQuestion();
+    }
+
+    function clearCurrentAnswer() {
+      const sess = state.activeSession;
+      if (!sess) return;
+      const subObj = sess.data[sess.activeSubject];
+      subObj.answers[sess.activeIndex] = null;
+      renderCurrentCbtQuestion();
+    }
+
+    function toggleFlagQuestion() {
+      const sess = state.activeSession;
+      if (!sess) return;
+      const subObj = sess.data[sess.activeSubject];
+      subObj.flagged[sess.activeIndex] = !subObj.flagged[sess.activeIndex];
+      renderCurrentCbtQuestion();
+    }
+
+    function nextQuestion() {
+      const sess = state.activeSession;
+      if (!sess) return;
+      const subObj = sess.data[sess.activeSubject];
+      if (sess.activeIndex < subObj.questions.length - 1) {
+        sess.activeIndex++;
+        renderCurrentCbtQuestion();
+      } else {
+        // Move to next subject if in multi-subject exam
+        const subIdx = sess.subjects.indexOf(sess.activeSubject);
+        if (subIdx < sess.subjects.length - 1) {
+          switchCbtSubject(sess.subjects[subIdx + 1]);
+          showToast(`Switched to ${sess.subjects[subIdx + 1]}`, "emerald");
+        }
+      }
+    }
+
+    function prevQuestion() {
+      const sess = state.activeSession;
+      if (!sess) return;
+      if (sess.activeIndex > 0) {
+        sess.activeIndex--;
+        renderCurrentCbtQuestion();
+      }
+    }
+
+    function jumpToQuestion(index) {
+      if (!state.activeSession) return;
+      state.activeSession.activeIndex = index;
+      renderCurrentCbtQuestion();
+    }
+
+    function renderPaletteGrid() {
+      const sess = state.activeSession;
+      const subObj = sess.data[sess.activeSubject];
+      const answeredCount = subObj.answers.filter(a => a !== null).length;
+      document.getElementById("cbt-answered-counter").textContent = `${answeredCount} / ${subObj.questions.length} Answered`;
+
+      const grid = document.getElementById("cbt-palette-grid");
+      grid.innerHTML = subObj.questions.map((_, i) => {
+        const isCurrent = i === sess.activeIndex;
+        const isAnswered = subObj.answers[i] !== null;
+        const isFlagged = subObj.flagged[i];
+
+        let style = "bg-white/5 border border-white/10 text-gray-300 hover:bg-white/15";
+        if (isAnswered) style = "bg-emerald-600 text-white font-bold border border-emerald-400";
+        if (isFlagged) style = "bg-amber-500 text-obsidian-950 font-bold border border-amber-300";
+        if (isCurrent) style += " ring-2 ring-sky-400 scale-105";
+
+        return `
+          <button onclick="jumpToQuestion(${i})" class="h-8 rounded-lg font-mono text-xs transition ${style}">
+            ${i + 1}
+          </button>
+        `;
+      }).join("");
+    }
+
+    /*************************************************************************
+     * 9. OFFICIAL 8-KEY KEYBOARD LISTENER (A, B, C, D, N, P, R, S)
+     *************************************************************************/
+    function setupGlobalKeyboardShortcuts() {
+      document.addEventListener("keydown", (e) => {
+        // Ignore shortcuts when typing inside inputs, textareas, or Kay AI chat
+        if (e.key === "Escape") { closeModal(); return; }
+        if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+        if (!document.getElementById("custom-modal-backdrop").classList.contains("hidden")) return;
+        const tag = document.activeElement?.tagName;
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+        if (state.currentView !== "cbt-arena" || !state.activeSession) return;
+
+        const key = e.key.toUpperCase();
+        if (key === "A") selectOption(0);
+        else if (key === "B") selectOption(1);
+        else if (key === "C") selectOption(2);
+        else if (key === "D") selectOption(3);
+        else if (key === "N") nextQuestion();
+        else if (key === "P") prevQuestion();
+        else if (key === "R") clearCurrentAnswer();
+        else if (key === "S") promptSubmitSession();
+      });
+    }
+
+    /*************************************************************************
+     * 10. COUNTDOWN TIMER & GRADING ENGINE (OVER 400 MARKS)
+     *************************************************************************/
+    function startSessionTimer() {
+      clearInterval(state.timerInterval);
+      if (state.activeSession) state.activeSession.endsAt = Date.now() + state.activeSession.remainingSeconds * 1000;
+      updateTimerDisplay();
+      state.timerInterval = setInterval(() => {
+        if (!state.activeSession) return;
+        state.activeSession.remainingSeconds = Math.max(0, Math.round((state.activeSession.endsAt - Date.now()) / 1000));
+        updateTimerDisplay();
+
+        if (state.activeSession.remainingSeconds <= 0) {
+          clearInterval(state.timerInterval);
+          showToast("Time up! Auto-submitting your UTME script...", "amber");
+          finalizeAndGradeSession();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const secs = Math.max(0, state.activeSession.remainingSeconds);
+      const h = String(Math.floor(secs / 3600)).padStart(2, "0");
+      const m = String(Math.floor((secs % 3600) / 60)).padStart(2, "0");
+      const s = String(secs % 60).padStart(2, "0");
+      document.getElementById("cbt-timer-display").textContent = `${h}:${m}:${s}`;
+
+      const box = document.getElementById("cbt-timer-box");
+      box.className = "px-3 py-1.5 rounded-xl bg-obsidian-800 border border-emerald-500/30 font-mono text-sm sm:text-base font-extrabold text-emerald-400 flex items-center gap-1.5";
+      if (secs <= 300) {
+        box.className = "px-3 py-1.5 rounded-xl bg-rose-950 border border-rose-500 font-mono text-sm sm:text-base font-extrabold text-rose-400 flex items-center gap-1.5 timer-urgent";
+      } else if (secs <= 900) {
+        box.className = "px-3 py-1.5 rounded-xl bg-amber-950 border border-amber-500 font-mono text-sm sm:text-base font-extrabold text-amber-400 flex items-center gap-1.5";
+      }
+    }
+
+    function promptSubmitSession() {
+      const sess = state.activeSession;
+      if (!sess) return;
+      let totalQ = 0, answeredQ = 0;
+      sess.subjects.forEach(s => {
+        totalQ += sess.data[s].questions.length;
+        answeredQ += sess.data[s].answers.filter(a => a !== null).length;
+      });
+
+      openModal(
+        "Submit UTME CBT Script?",
+        `<p>You have answered <strong class="text-emerald-400">${answeredQ}</strong> out of <strong>${totalQ}</strong> questions.</p>
+         <p class="mt-2 text-xs text-gray-400">Once submitted, your script will be graded immediately and recorded on your candidate profile.</p>`,
+        `
+          <button onclick="closeModal()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold text-gray-200">Return to Exam (Esc)</button>
+          <button onclick="closeModal(); finalizeAndGradeSession()" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white">Confirm & Submit</button>
+        `
+      );
+    }
+
+    function finalizeAndGradeSession() {
+      clearInterval(state.timerInterval);
+      const sess = state.activeSession;
+      if (!sess) return;
+
+      const breakdown = [];
+      let aggregateScore = 0;
+      const reviewItems = [];
+
+      sess.subjects.forEach(sub => {
+        const { questions, answers } = sess.data[sub];
+        let correct = 0;
+        questions.forEach((q, idx) => {
+          const userAns = answers[idx];
+          if (userAns === q.answer) correct++;
+          reviewItems.push({
+            subject: sub,
+            qNum: idx + 1,
+            stem: q.stem,
+            options: q.options,
+            userAns,
+            correctAns: q.answer,
+            explanation: q.explanation,
+            topic: q.topic
+          });
+        });
+
+        // Standard JAMB UTME scaling: each subject scaled to 100 marks
+        const scaledScore = Math.round((correct / questions.length) * 100);
+        aggregateScore += scaledScore;
+        breakdown.push({
+          subject: sub,
+          totalQuestions: questions.length,
+          correct,
+          scaledScore
+        });
+      });
+
+      const maxPossible = sess.mode === "exam" ? 400 : 100;
+      const resultRecord = {
+        id: `RES-${Date.now()}`,
+        date: new Date().toLocaleDateString("en-NG", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }),
+        mode: sess.mode,
+        difficulty: sess.difficulty,
+        totalScore: aggregateScore,
+        maxScore: maxPossible,
+        breakdown,
+        reviewItems
+      };
+
+      state.lastResult = resultRecord;
+      saveResultToHistory(resultRecord);
+      state.activeSession = null;
+
+      renderResultSlip(resultRecord);
+      navigateTo("results");
+    }
+
+    function saveResultToHistory(record) {
+      let history = [];
+      try {
+        history = JSON.parse(localStorage.getItem(STORAGE_KEYS.HISTORY)) || [];
+      } catch (e) {}
+      const { reviewItems, ...slim } = record; history.unshift(slim);
+      try { localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(history.slice(0, 30))); } catch (e) { showToast("Storage full — history not saved.", "amber"); }
+
+      // Sync candidate's highest 400-mark score to Admin Directory
+      if (record.mode === "exam") {
+        let adminUsers = JSON.parse(localStorage.getItem(STORAGE_KEYS.ADMIN_USERS)) || [];
+        const existingIdx = adminUsers.findIndex(u => u.regNo === state.user.regNo);
+        const updatedEntry = {
+          name: state.user.name,
+          regNo: state.user.regNo,
+          course: state.user.course,
+          status: "Active",
+          highestScore: Math.max(record.totalScore, existingIdx >= 0 ? adminUsers[existingIdx].highestScore : 0),
+          lastActive: "Just now",
+          passport: state.user.passport
+        };
+        if (existingIdx >= 0) adminUsers[existingIdx] = updatedEntry;
+        else adminUsers.unshift(updatedEntry);
+        localStorage.setItem(STORAGE_KEYS.ADMIN_USERS, JSON.stringify(adminUsers));
+      }
+    }
+
+    function renderResultSlip(rec) {
+      document.getElementById("res-passport-img").src = state.user.passport;
+      document.getElementById("res-candidate-name").textContent = state.user.name;
+      document.getElementById("res-reg-no").textContent = state.user.regNo;
+      document.getElementById("res-course").textContent = state.user.course || "Not selected";
+      document.getElementById("res-date").textContent = `Session: ${rec.mode.toUpperCase()} (${rec.difficulty.toUpperCase()}) • ${rec.date}`;
+      document.getElementById("res-total-score").textContent = rec.totalScore;
+      document.getElementById("res-max-score").textContent = `/ ${rec.maxScore}`;
+
+      const pct = (rec.totalScore / rec.maxScore) * 100;
+      const badge = document.getElementById("res-remark-badge");
+      if (pct >= 75) {
+        badge.textContent = "DISTINCTION MERIT";
+        badge.className = "inline-block mt-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300";
+      } else if (pct >= 50) {
+        badge.textContent = "PASSED CUT-OFF";
+        badge.className = "inline-block mt-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300";
+      } else {
+        badge.textContent = "NEEDS MORE PRACTICE";
+        badge.className = "inline-block mt-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-500/20 text-rose-300";
+      }
+
+      document.getElementById("res-subject-rows").innerHTML = rec.breakdown.map(b => `
+        <tr>
+          <td class="py-3 px-4 font-bold text-white">${b.subject}</td>
+          <td class="py-3 px-4 font-mono text-gray-300">${b.totalQuestions}</td>
+          <td class="py-3 px-4 font-mono text-emerald-400 font-bold">${b.correct}</td>
+          <td class="py-3 px-4 text-right font-mono font-extrabold text-white">${b.scaledScore} / 100</td>
+        </tr>
+      `).join("");
+
+      // Populate Post-Exam Review list
+      const letters = ["A", "B", "C", "D"];
+      document.getElementById("post-exam-review-list").innerHTML = rec.reviewItems.map((item, i) => {
+        const isRight = item.userAns === item.correctAns;
+        return `
+          <div class="glass-card rounded-2xl p-4 sm:p-5 border-l-4 ${isRight ? "border-l-emerald-500" : "border-l-rose-500"} space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold text-gray-400">${item.subject} • Q${item.qNum} (${item.topic})</span>
+              <button onclick="askKayFromReview(${i})" class="px-3 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 text-xs font-bold flex items-center gap-1">
+                <i data-lucide="bot" class="w-3.5 h-3.5"></i> Ask Kay Why
+              </button>
+            </div>
+            <p class="text-sm font-semibold text-white">${escapeHtml(item.stem)}</p>
+            <div class="text-xs space-y-1">
+              <p class="${isRight ? "text-emerald-400" : "text-rose-400"}">
+                Your Choice: <strong>${item.userAns !== null ? letters[item.userAns] + ". " + escapeHtml(item.options[item.userAns]) : "Unanswered"}</strong>
+              </p>
+              <p class="text-emerald-300">
+                Correct Answer: <strong>${letters[item.correctAns]}. ${escapeHtml(item.options[item.correctAns])}</strong>
+              </p>
+              <p class="text-gray-400 pt-1">${escapeHtml(item.explanation || "")}</p>
+            </div>
+          </div>
+        `;
+      }).join("");
+      lucide.createIcons();
+    }
+
+    function toggleReviewSection() {
+      document.getElementById("post-exam-review-container").classList.toggle("hidden");
+    }
+
+    async function downloadResultSlip() {
+      const slipEl = document.getElementById("official-result-slip");
+      showToast("Generating official UTME Result Slip PNG...", "emerald");
+      try {
+        const canvas = await html2canvas(slipEl, { backgroundColor: "#0A0A0C", scale: 2 });
+        const link = document.createElement("a");
+        link.download = `UTME_2027_Result_${state.user.name.replace(/[^a-z0-9]+/gi, "_")}.png`;
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+      } catch (e) {
+        showToast("Unable to capture image on this browser.", "rose");
+      }
+    }
+
+    /*************************************************************************
+     * 11. "KAY" AI STUDY TUTOR & CONTEXTUAL EXPLANATION ENGINE
+     *************************************************************************/
+    function toggleKayDrawer(forceOpen) {
+      const drawer = document.getElementById("kay-ai-drawer");
+      if (forceOpen === true) drawer.classList.remove("translate-x-full");
+      else if (forceOpen === false) drawer.classList.add("translate-x-full");
+      else drawer.classList.toggle("translate-x-full");
+    }
+
+    function askKayAboutCurrentQuestion() {
+      if (!state.activeSession) return;
+      const subObj = state.activeSession.data[state.activeSession.activeSubject];
+      const q = subObj.questions[state.activeSession.activeIndex];
+      const letters = ["A", "B", "C", "D"];
+      const prompt = `Explain this ${q.subject} (${q.topic}) question step-by-step:\n"${q.stem}"\nOptions: A) ${q.options[0]}, B) ${q.options[1]}, C) ${q.options[2]}, D) ${q.options[3]}. Correct answer: ${letters[q.answer]}.`;
+      toggleKayDrawer(true);
+      processKayConversation(prompt, q);
+    }
+
+    function askKayFromReview(index) {
+      if (!state.lastResult) return;
+      const item = state.lastResult.reviewItems[index];
+      const letters = ["A", "B", "C", "D"];
+      const prompt = `In my review, I missed this ${item.subject} question: "${item.stem}". Correct answer is ${letters[item.correctAns]} (${item.options[item.correctAns]}). Break it down simply for me!`;
+      toggleKayDrawer(true);
+      processKayConversation(prompt, {
+        subject: item.subject,
+        topic: item.topic,
+        stem: item.stem,
+        options: item.options,
+        answer: item.correctAns,
+        explanation: item.explanation
+      });
+    }
+
+    function discussTopicWithKay(subject, topic) {
+      toggleKayDrawer(true);
+      const prompt = `Kay, teach me the key 2027 JAMB secrets and common exam traps for ${subject}: ${topic}.`;
+      processKayConversation(prompt);
+    }
+
+    function sendQuickKayPrompt(text) {
+      processKayConversation(text);
+    }
+
+    function handleKayChatSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById("kay-chat-input");
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = "";
+      processKayConversation(text);
+    }
+
+    async function processKayConversation(userMessage, questionContext = null) {
+      const feed = document.getElementById("kay-chat-messages");
+      // Append User Bubble
+      feed.innerHTML += `
+        <div class="p-3 rounded-2xl rounded-tr-none bg-white/10 text-white ml-8 text-xs sm:text-sm">
+          ${escapeHtml(userMessage)}
+        </div>
+      `;
+
+      // Typing indicator
+      const typingId = `kay-typing-${Date.now()}`;
+      feed.innerHTML += `
+        <div id="${typingId}" class="p-3 rounded-2xl rounded-tl-none bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 text-xs italic mr-8">
+          Kay is analyzing...
+        </div>
+      `;
+      feed.scrollTop = feed.scrollHeight;
+
+      let replyText = "";
+      const cfg = JSON.parse(localStorage.getItem(STORAGE_KEYS.API_CFG)) || {};
+
+      // Try live Gemini API if configured by Admin
+      if (cfg.geminiKey) {
+        try {
+          const systemInstruction = "You are Kay, a friendly, brilliant Nigerian 2027 JAMB UTME AI tutor built by PrintKay's Tech for KB's JAMB Services. Give concise, encouraging, step-by-step explanations with memory tricks.";
+          const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${cfg.geminiKey}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: `${systemInstruction}\n\nStudent asks: ${userMessage}` }] }]
+            })
+          });
+          if (resp.ok) {
+            const data = await resp.json();
+            replyText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+          }
+        } catch (err) {}
+      }
+
+      // Smart Built-in Academic Mentor Engine (Guarantees instant rich responses offline/without API key)
+      if (!replyText) {
+        await new Promise(r => setTimeout(r, 450));
+        replyText = generateSmartKayFallback(userMessage, questionContext);
+      }
+
+      const typingEl = document.getElementById(typingId);
+      if (typingEl) typingEl.remove();
+
+      feed.innerHTML += `
+        <div class="p-3.5 rounded-2xl rounded-tl-none bg-emerald-500/10 border border-emerald-500/25 text-gray-200 mr-4 space-y-1.5 text-xs sm:text-sm leading-relaxed">
+          <p class="font-bold text-emerald-400 text-[11px] uppercase tracking-wider">Kay AI • PrintKay's Tech</p>
+          <div>${formatKayMarkdown(replyText)}</div>
+        </div>
+      `;
+      feed.scrollTop = feed.scrollHeight;
+    }
+
+    function kayBase(msg, qCtx) {
+      const lower = msg.toLowerCase();
+      if (qCtx) {
+        const letters = ["A", "B", "C", "D"];
+        return `**Step-by-Step Breakdown (${qCtx.subject} — ${qCtx.topic}):**\n\n` +
+               `1. **Correct Option:** **${letters[qCtx.answer]} (${qCtx.options[qCtx.answer]})**.\n` +
+               `2. **Why It Works:** ${qCtx.explanation}\n` +
+               `3. **JAMB Exam Trap Alert:** Examiners love putting distractors that look plausible at first glance. Always verify units, concord rules, or signs before pressing **N** for Next!`;
+      }
+      if (lower.includes("stress")) {
+        return `**Kay's Golden Rule for UTME Emphatic Stress:**\n\nLook at the word written in **ALL CAPS** in the question prompt. Your job is to find the question option that **DOES NOT** contain that capitalized word, because the answer is supplying that missing piece of info!\n\n*Example:* "Bola bought a **CAR** yesterday." → Question: "What did Bola buy yesterday?"`;
+      }
+      if (lower.includes("320") || lower.includes("score")) {
+        return `**How to Smash 320+ in 2027 JAMB:**\n\n` +
+               `• **Target 75+ in Use of English:** Master Comprehension, Concord, and Oral Forms.\n` +
+               `• **Speed Pacing:** You have 120 minutes for 180 questions (~40 seconds per question). Use keys **A, B, C, D, N** so your hands never leave the keyboard.\n` +
+               `• **Daily 20-Q Drills:** Do two 20-question drills in **Hard Mode** every evening here!`;
+      }
+      if (lower.includes("quiz")) {
+        const sample = BUILTIN_QUESTIONS[Math.floor(Math.random() * BUILTIN_QUESTIONS.length)];
+        return `**Quick Fire Mini-Quiz (${sample.subject}):**\n\n${sample.stem}\n\n` +
+               `A) ${sample.options[0]}\nB) ${sample.options[1]}\nC) ${sample.options[2]}\nD) ${sample.options[3]}\n\n*(Reply with your choice or jump into a 20-Question Drill to test your speed!)*`;
+      }
+      return `Great question! Here is how to approach **${msg.slice(0, 60)}** for 2027 UTME:\n\n` +
+             `1. **Identify the Syllabus Concept:** JAMB repeats core principles from the official syllabus every year.\n` +
+             `2. **Eliminate Two Wrong Options:** Usually two options violate basic definitions or units.\n` +
+             `3. **Practice in Action:** Head over to the **20-Question Drill** tab, pick your subject, and click *"Ask Kay to Explain This"* on any tricky item!`;
+    }
+
+    /* ---- course finder + fuzzy search ---- */
+    const norm = t => String(t).toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+    const STOPW = new Set("what which subject subjects for jamb utme combination combo do i need to study offer want the a an of in is my course studying how many are required requirement tell me about".split(" "));
+    function lev(a, b) { const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]); for (let j = 1; j <= b.length; j++) d[0][j] = j;
+      for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i-1][j] + 1, d[i][j-1] + 1, d[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1)); return d[a.length][b.length]; }
+    function scoreTokens(toks, hay) { let s = 0; toks.forEach(t => { if (hay.includes(t)) s += 2; else if (t.length > 3 && hay.some(h => h.length > 3 && (h.startsWith(t) || t.startsWith(h)))) s += 1.3; else if (t.length > 3 && hay.some(h => h.length > 3 && lev(t, h) <= 1)) s += 1; }); return s / toks.length; }
+    function findCourses(q) {
+      const toks = norm(q).split(" ").filter(t => t && !STOPW.has(t)); if (!toks.length) return [];
+      return COURSES_DB.map(c => ({ c, s: scoreTokens(toks, norm(c.name + " " + (c.alias || "")).split(" ")) + (norm(c.name) === toks.join(" ") ? 3 : 0) }))
+        .filter(x => x.s >= 0.9).sort((a, b) => b.s - a.s).slice(0, 4).map(x => x.c);
+    }
+    function searchNotes(q) {
+      const toks = norm(q).split(" ").filter(t => t.length > 2 && !STOPW.has(t)); if (toks.length < 1) return null;
+      const best = SYLLABUS_NOTES.map(n => ({ n, s: scoreTokens(toks, norm(n.subject + " " + n.topic + " " + n.summary).split(" ")) })).sort((a, b) => b.s - a.s)[0];
+      return best && best.s >= 1.2 ? `**${best.n.topic}** (${best.n.subject} • ${best.n.tag})\n\n${best.n.summary}\n\n**Key rule:** ${best.n.formula}\n\n${best.n.trap}\n\n*Open the Study Hub to drill this subject.*` : null;
+    }
+    function courseAnswer(list) {
+      const c = list[0];
+      let t = `**${c.name}** — typical UTME combination:\n` + c.subjects.map((x, i) => `${i + 1}. ${x}`).join("\n") + `\n\nEstimated cut-off: ~${c.cutoff}/400 (varies by school and year).`;
+      if (list.length > 1) t += `\n\nDid you mean: ${list.slice(1).map(x => x.name).join(", ")}?`;
+      return t + `\n\n*Confirm in the official JAMB brochure. Use the Course Finder in the Study Hub to set it as your target course.*`;
+    }
+    function generateSmartKayFallback(msg, qCtx) {
+      if (!qCtx) {
+        const wants = /subject|combin|combo|requirement|offer|course|study|what do i need/i.test(msg);
+        const hits = findCourses(msg);
+        if (hits.length && (wants || norm(msg).split(" ").length <= 4)) return courseAnswer(hits);
+        if (wants && /subjects? (for|to)|combin|combo/i.test(msg)) return `I couldn't match that course in my list yet. Try the short name (e.g. **Nursing**, **Law**, **Software Engineering**) or check the official JAMB brochure.`;
+        const note = searchNotes(msg); if (note) return note;
+      }
+      return kayBase(msg, qCtx);
+    }
+    function runCourseFinder(e) {
+      e.preventDefault();
+      const q = document.getElementById("cf-input").value, hits = findCourses(q), box = document.getElementById("cf-result");
+      if (!q.trim()) return;
+      if (!hits.length) { box.innerHTML = `<p class="text-sm text-amber-300 md:col-span-2">No match for “${escapeHtml(q)}”. Try a shorter name, e.g. Nursing, Law, Accounting.</p>`; return; }
+      box.innerHTML = hits.slice(0, 4).map(c => `
+        <div class="p-4 rounded-2xl bg-obsidian-800/80 border border-white/10 space-y-2.5">
+          <div class="flex justify-between gap-2"><h4 class="font-bold text-white text-sm">${escapeHtml(c.name)}</h4><span class="text-[11px] font-mono text-amber-400">~${c.cutoff}/400</span></div>
+          <div class="flex flex-wrap gap-1.5">${c.subjects.map(x => `<span class="px-2 py-0.5 rounded-lg bg-emerald-500/10 border border-emerald-500/25 text-[11px] text-emerald-300">${x}</span>`).join("")}</div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="setTargetCourse('${c.name}')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white">Set as my course</button>
+            <button onclick="setTargetCourse('${c.name}'); navigateTo('exam-setup')" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-xs font-bold text-gray-200">Practice this combo</button>
+          </div></div>`).join("");
+    }
+    function setTargetCourse(name) {
+      state.user.course = name;
+      if (SESSION_ROLE !== "admin") { localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(state.user)); syncAccount(); }
+      populateCourseAndSubjectSelectors(); hydrateUserUI(); renderDashboardStats();
+      showToast(`Target course set: ${name}`, "emerald");
+    }
+
+    const UTME_DATES = [
+      { d: "2026-12-03", t: "ePIN sales open" },
+      { d: "2026-12-07", t: "UTME registration opens" },
+      { d: "2026-12-20", t: "Optional mock selection closes" },
+      { d: "2027-01-15", t: "UTME registration closes*" },
+      { d: "2027-02-20", t: "Optional mock UTME" },
+      { d: "2027-03-15", t: "Main UTME begins", main: true },
+      { d: "2027-03-25", t: "Main UTME ends" }
+    ];
+    const UTME_START = new Date("2027-03-15T00:00:00");
+    const fmtDate = d => new Date(d + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+    function renderUtmeDates() {
+      const el = document.getElementById("utme-dates"); if (!el) return;
+      const now = Date.now(), days = Math.max(0, Math.ceil((UTME_START - now) / 864e5));
+      const next = UTME_DATES.findIndex(x => new Date(x.d + "T23:59:59") >= now);
+      el.innerHTML = `<div class="flex flex-col md:flex-row gap-6 md:items-center">
+        <div class="text-center md:text-left md:min-w-[200px]">
+          <p class="text-[11px] uppercase tracking-wider text-gray-400">2027 UTME countdown</p>
+          <p class="text-5xl font-extrabold text-emerald-400 leading-none mt-1">${days}</p>
+          <p class="text-sm text-gray-300 mt-1">days to go &bull; starts ${fmtDate("2027-03-15")}</p>
+          <p class="text-[11px] text-gray-500 mt-1">About ${Math.floor(days / 7)} weeks of practice left</p>
+        </div>
+        <ol class="flex-1 grid sm:grid-cols-2 gap-2">${UTME_DATES.map((x, i) => `
+          <li class="flex items-center gap-3 px-3 py-2 rounded-xl border ${i === next ? "border-emerald-500/50 bg-emerald-500/10" : "border-white/10 bg-white/5"} ${i < next || next === -1 ? "opacity-50" : ""}">
+            <span class="text-[11px] font-mono ${x.main ? "text-amber-400" : "text-emerald-400"} w-24 shrink-0">${fmtDate(x.d)}</span>
+            <span class="text-xs text-gray-200">${(i < next || next === -1) ? "&#10003; " : ""}${x.t}${i === next ? ' <b class="text-emerald-300">(next)</b>' : ""}</span>
+          </li>`).join("")}</ol></div>
+        <p class="text-[11px] text-gray-500 mt-3">Dates follow JAMB's 2027 timetable announcement. The March exam window was reported as proposed and registration closing was reported as 15 or 17 January, so confirm on jamb.gov.ng. First-session candidates were told to arrive by 7:30am.</p>`;
+    }
+
+    /* ---- rating + follow widget ---- */
+    function rateCardHTML(ctx) {
+      return `<div class="glass-card rounded-3xl p-5 space-y-3">
+        <p class="text-sm font-bold text-white">How was this ${ctx === "study" ? "lesson" : "session"}? Rate us</p>
+        <div class="flex gap-1" id="stars-${ctx}">${[1,2,3,4,5].map(n => `<button onclick="rateApp(${n}, '${ctx}')" data-n="${n}" aria-label="${n} stars" class="text-3xl leading-none text-gray-600 hover:text-amber-400 transition">★</button>`).join("")}</div>
+        <p id="rate-msg-${ctx}" class="text-xs text-gray-400">Tap a star, then leave us a review on Google.</p>
+        <div class="flex flex-wrap gap-2">
+          <a href="${CFG.GOOGLE_REVIEW_URL}" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-white text-black text-xs font-extrabold">★ Rate us on Google</a>
+          <a href="${CFG.TIKTOK_URL}" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-white/10 border border-white/15 text-xs font-bold text-white">▶ Follow us on TikTok</a>
+          <a href="${CFG.WA_URL}" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-xs font-bold text-emerald-300">Send feedback (WhatsApp)</a>
+        </div></div>`;
+    }
+    function rateApp(n, ctx) {
+      const list = jread(KEY_RATINGS, []); list.push({ stars: n, email: SESSION.email, ctx, at: new Date().toISOString() });
+      try { localStorage.setItem(KEY_RATINGS, JSON.stringify(list.slice(-500))); } catch (e) {}
+      document.querySelectorAll(`#stars-${ctx} button`).forEach(b => b.className = `text-3xl leading-none transition ${+b.dataset.n <= n ? "text-amber-400" : "text-gray-600"}`);
+      const tier = n >= 5 ? "Fire 🔥 — thank you! Please also tap “Rate us on Google”." : n === 4 ? "Great! A Google review helps other students find us." : n === 3 ? "Good — tell us how to make it better on WhatsApp." : "Sorry about that. Tell us what to fix on WhatsApp and we'll act on it.";
+      document.getElementById("rate-msg-" + ctx).textContent = tier;
+    }
+
+    function formatKayMarkdown(text) {
+      return escapeHtml(text)
+        .replace(/\*\*(.*?)\*\*/g, '<strong class="text-white font-bold">$1</strong>')
+        .replace(/\*(.*?)\*/g, '<em class="text-emerald-300">$1</em>')
+        .replace(/\n/g, '<br>');
+    }
+
+    /*************************************************************************
+     * 12. 2027 SYLLABUS STUDY HUB RENDERER
+     *************************************************************************/
+    function renderSyllabusTopics() {
+      const filter = document.getElementById("study-subject-filter").value;
+      const items = filter === "ALL" ? SYLLABUS_NOTES : SYLLABUS_NOTES.filter(n => n.subject === filter);
+      const grid = document.getElementById("syllabus-topics-grid");
+
+      grid.innerHTML = items.map(item => `
+        <div class="glass-card rounded-3xl p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-sky-500/15 text-sky-300 border border-sky-500/25">${item.subject}</span>
+              <span class="text-[11px] font-mono text-amber-400 font-semibold">${item.tag}</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-white">${item.topic}</h3>
+            <p class="text-sm text-gray-300 leading-relaxed">${item.summary}</p>
+            <div class="p-3 rounded-xl bg-obsidian-950 border border-white/10 font-mono text-xs text-emerald-400">
+              ${item.formula}
+            </div>
+            <p class="text-xs text-rose-300 bg-rose-500/10 border border-rose-500/20 px-3 py-2 rounded-xl">
+              ${item.trap}
+            </p>
+          </div>
+          <div class="pt-2 flex flex-wrap gap-2">
+            <button onclick="startTopicDrill('${item.subject}')" class="flex-1 py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">
+              Practice 20 Qs
+            </button>
+            <button onclick="discussTopicWithKay('${item.subject}', '${item.topic}')" class="py-2.5 px-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-bold text-emerald-300 flex items-center gap-1.5 transition">
+              <i data-lucide="bot" class="w-4 h-4"></i> Ask Kay
+            </button>
+          </div>
+        </div>
+      `).join("");
+      lucide.createIcons();
+    }
+
+    function startTopicDrill(subject) {
+      navigateTo("drill-setup");
+      document.getElementById("drill-subject-select").value = subject;
+      populateDrillTopics();
+    }
+
+    /*************************************************************************
+     * 13. CANDIDATE PROFILE, PASSPORT PHOTO UPLOADER & ANALYTICS
+     *************************************************************************/
+    function hydrateUserUI() {
+      document.getElementById("nav-passport-img").src = state.user.passport;
+      document.getElementById("nav-user-name").textContent = state.user.name;
+      document.getElementById("nav-user-reg").textContent = state.user.regNo;
+
+      document.getElementById("dash-passport-img").src = state.user.passport;
+      document.getElementById("dash-user-name").textContent = state.user.name.split(" ")[0];
+      document.getElementById("dash-user-course").textContent = state.user.course || "Not selected — use the Course Finder";
+      document.getElementById("dash-user-reg").textContent = state.user.regNo;
+
+      // Profile form fields
+      document.getElementById("profile-passport-preview").src = state.user.passport;
+      document.getElementById("prof-name").value = state.user.name;
+            document.getElementById("prof-email").value = state.user.email;
+      document.getElementById("prof-course").value = state.user.course;
+
+      // Subject pills on dashboard
+      const courseObj = COURSES_DB.find(c => c.name === state.user.course) || { subjects: ["Pick your course in the Course Finder to see your subjects"] };
+      document.getElementById("dash-subject-pills").innerHTML = courseObj.subjects.map(s =>
+        `<span class="px-2.5 py-0.5 rounded-lg bg-white/5 border border-white/10 text-[11px] font-medium text-gray-300">${s}</span>`
+      ).join("");
+    }
+
+    function handlePassportUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        // Compress & crop via Canvas so localStorage remains fast and clean
+        const img = new Image();
+        img.onload = function () {
+          const canvas = document.createElement("canvas");
+          canvas.width = 240;
+          canvas.height = 280;
+          const ctx = canvas.getContext("2d");
+          const sc = Math.max(240 / img.width, 280 / img.height), w = img.width * sc, h = img.height * sc;
+          ctx.drawImage(img, (240 - w) / 2, (280 - h) / 2, w, h);
+          const optimizedDataUrl = canvas.toDataURL("image/jpeg", 0.85);
+          state.user.passport = optimizedDataUrl;
+          document.getElementById("profile-passport-preview").src = optimizedDataUrl;
+          showToast("Passport photograph loaded! Click 'Save Candidate Profile' to apply.", "emerald");
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveCandidateProfile(e) {
+      e.preventDefault();
+      state.user.name = document.getElementById("prof-name").value.trim().toUpperCase();
+            state.user.email = document.getElementById("prof-email").value.trim();
+      state.user.course = document.getElementById("prof-course").value;
+
+      localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(state.user));
+      syncAccount();
+      hydrateUserUI();
+      handleCourseChange(state.user.course, "exam");
+      showToast("Candidate profile & passport saved successfully!", "emerald");
+      navigateTo("dashboard");
+    }
+
+    function renderDashboardStats() {
+      let history = [];
+      try {
+        history = JSON.parse(localStorage.getItem(STORAGE_KEYS.HISTORY)) || [];
+      } catch (e) {}
+
+      const fullExams = history.filter(h => h.mode === "exam");
+      const highest = fullExams.length ? Math.max(...fullExams.map(e => e.totalScore)) : 0;
+      const avg = fullExams.length ? Math.round(fullExams.reduce((acc, e) => acc + e.totalScore, 0) / fullExams.length) : 0;
+
+      document.getElementById("stat-highest-score").textContent = highest;
+      document.getElementById("stat-avg-score").textContent = avg;
+      document.getElementById("stat-total-sessions").textContent = history.length;
+      document.getElementById("stat-highest-status").textContent = highest >= 200
+        ? "Above national 200 cut-off!"
+        : "Take a full mock to benchmark";
+
+      // History feed
+      const histContainer = document.getElementById("dash-history-list");
+      if (history.length === 0) {
+        histContainer.innerHTML = `<div class="p-4 rounded-2xl bg-white/[0.03] border border-white/10 text-xs text-gray-400 text-center">No CBT attempts yet. Launch a 400-mark exam or 20-question drill to start tracking!</div>`;
+      } else {
+        histContainer.innerHTML = history.map(h => `
+          <div class="p-3 rounded-xl bg-obsidian-800/80 border border-white/10 flex items-center justify-between gap-2">
+            <div>
+              <p class="text-xs font-bold text-white">${h.mode === "exam" ? "Full UTME Mock" : h.breakdown[0].subject + " Drill"}</p>
+              <p class="text-[10px] text-gray-400">${h.date} • ${h.difficulty.toUpperCase()}</p>
+            </div>
+            <span class="font-mono text-sm font-extrabold ${h.totalScore / h.maxScore >= 0.5 ? "text-emerald-400" : "text-amber-400"}">
+              ${h.totalScore}/${h.maxScore}
+            </span>
+          </div>
+        `).join("");
+      }
+
+      renderSubjectChart(history);
+    }
+
+    function renderSubjectChart(history) {
+      const ctx = document.getElementById("subjectChart");
+      if (!ctx) return;
+      const courseObj = COURSES_DB.find(c => c.name === state.user.course);
+      const taken = [...new Set(history.flatMap(h => h.breakdown).map(b => b.subject))];
+      const labels = courseObj ? courseObj.subjects : (taken.length ? taken : ["Use of English"]);
+
+      const scores = labels.map(sub => {
+        const subRecords = history.flatMap(h => h.breakdown).filter(b => b.subject === sub);
+        if (subRecords.length === 0) return 0;
+        return Math.round(subRecords.reduce((a, b) => a + b.scaledScore, 0) / subRecords.length);
+      });
+
+      if (state.chartInstance) state.chartInstance.destroy();
+      state.chartInstance = new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels,
+          datasets: [{
+            label: "Score (/100)",
+            data: scores,
+            backgroundColor: ["#10B981", "#F59E0B", "#38BDF8", "#A855F7"],
+            borderRadius: 10
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: { beginAtZero: true, max: 100, grid: { color: "rgba(255,255,255,0.06)" }, ticks: { color: "#9CA3AF" } },
+            x: { grid: { display: false }, ticks: { color: "#E5E7EB", font: { size: 11 } } }
+          },
+          plugins: { legend: { display: false } }
+        }
+      });
+    }
+
+    /*************************************************************************
+     * 14. EXECUTIVE ADMIN DASHBOARD & ACCESS GATE
+     *************************************************************************/
+    function openAdminGate() {
+      if (SESSION_ROLE === "admin") navigateTo("admin");
+      else showToast("Admin access is on the login page. Sign in with an admin account.", "amber");
+    }
+
+    function renderAdminDashboard() {
+      const users = getAdminUsers();
+      const total = users.length;
+      const active = users.filter(u => u.status === "Active").length;
+      const passed = users.filter(u => u.highestScore >= 200).length;
+      const passRate = total ? Math.round((passed / total) * 100) : 0;
+      const sorted = [...users].sort((a, b) => b.highestScore - a.highestScore);
+      const topScorer = sorted[0] || { highestScore: 0, name: "—" };
+
+      document.getElementById("admin-kpi-total").textContent = total;
+      document.getElementById("admin-kpi-active").textContent = active;
+      document.getElementById("admin-kpi-passed").textContent = passed;
+      document.getElementById("admin-kpi-passrate").textContent = `${passRate}% Pass Rate (≥200)`;
+      document.getElementById("admin-kpi-highest").textContent = `${topScorer.highestScore}/400`;
+      document.getElementById("admin-kpi-topper").textContent = topScorer.name;
+
+      const rs = jread(KEY_RATINGS, []);
+      document.getElementById("admin-kpi-topper").textContent = topScorer.name + (rs.length ? ` • ${rs.length} ratings, avg ${(rs.reduce((a, r) => a + r.stars, 0) / rs.length).toFixed(1)}★` : "");
+      renderAdminTable();
+    }
+
+    function renderAdminTable() {
+      const users = getAdminUsers();
+      const query = (document.getElementById("admin-search-input")?.value || "").toLowerCase();
+      const filter = document.getElementById("admin-filter-select")?.value || "ALL";
+
+      const filtered = users
+        .filter(u => {
+          const matchesQuery = u.name.toLowerCase().includes(query) ||
+                               u.regNo.toLowerCase().includes(query) ||
+                               u.course.toLowerCase().includes(query);
+          if (!matchesQuery) return false;
+          if (filter === "PASSED") return u.highestScore >= 200;
+          if (filter === "TOP") return u.highestScore >= 300;
+          if (filter === "ACTIVE") return u.status === "Active";
+          return true;
+        })
+        .sort((a, b) => b.highestScore - a.highestScore);
+
+      document.getElementById("admin-candidates-tbody").innerHTML = filtered.map(u => {
+        const isPassed = u.highestScore >= 200;
+        return `
+          <tr class="hover:bg-white/[0.02]">
+            <td class="py-3 px-3 flex items-center gap-2.5">
+              <img src="${u.passport}" alt="" class="w-8 h-8 rounded-full object-cover border border-white/15" />
+              <div>
+                <p class="font-bold text-white text-xs">${escapeHtml(u.name)}</p>
+                <p class="font-mono text-[10px] text-gray-400">${escapeHtml(u.regNo)}</p>
+              </div>
+            </td>
+            <td class="py-3 px-3 text-xs text-gray-300">${escapeHtml(u.course)}</td>
+            <td class="py-3 px-3">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${u.status === "Active" ? "bg-emerald-500/20 text-emerald-400" : "bg-white/10 text-gray-400"}">
+                ${u.status}
+              </span>
+            </td>
+            <td class="py-3 px-3 font-mono font-extrabold text-white">${u.highestScore} / 400</td>
+            <td class="py-3 px-3">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isPassed ? "bg-emerald-500/15 text-emerald-300" : "bg-rose-500/15 text-rose-300"}">
+                ${isPassed ? "PASSED" : "BELOW 200"}
+              </span>
+            </td>
+            <td class="py-3 px-3 text-xs text-gray-400">${escapeHtml(u.lastActive)}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function saveApiConfig() {
+      const cfg = {
+        alocToken: document.getElementById("cfg-aloc-token").value.trim(),
+        geminiKey: document.getElementById("cfg-gemini-key").value.trim()
+      };
+      localStorage.setItem(STORAGE_KEYS.API_CFG, JSON.stringify(cfg));
+      showToast("API keys saved.", "emerald");
+    }
+
+    function addCustomQuestion(e) {
+      e.preventDefault();
+      const newQ = {
+        id: `custom-${Date.now()}`,
+        subject: document.getElementById("cq-subject").value,
+        topic: "2027 Custom Mock",
+        difficulty: document.getElementById("cq-difficulty").value,
+        stem: document.getElementById("cq-stem").value.trim(),
+        options: [
+          document.getElementById("cq-opt-a").value.trim(),
+          document.getElementById("cq-opt-b").value.trim(),
+          document.getElementById("cq-opt-c").value.trim(),
+          document.getElementById("cq-opt-d").value.trim()
+        ],
+        answer: parseInt(document.getElementById("cq-answer").value, 10),
+        explanation: document.getElementById("cq-explanation").value.trim()
+      };
+      const existing = JSON.parse(localStorage.getItem(STORAGE_KEYS.CUSTOM_QS)) || [];
+      existing.unshift(newQ);
+      localStorage.setItem(STORAGE_KEYS.CUSTOM_QS, JSON.stringify(existing));
+      e.target.reset();
+      showToast("New 2027 question added to active bank!", "emerald");
+    }
+
+    function exportAdminCSV() {
+      const users = getAdminUsers();
+      const rows = [["Full Name", "Reg Number", "Course", "Status", "Highest Score (/400)", "Verdict", "Last Active"]];
+      users.forEach(u => {
+        rows.push([u.name, u.regNo, u.course, u.status, u.highestScore, u.highestScore >= 200 ? "PASSED" : "BELOW 200", u.lastActive]);
+      });
+      const csv = rows.map(r => r.map(v => `"${v}"`).join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "KBs_JAMB_Services_2027_Candidates.csv";
+      a.click();
+    }
+
+    /*************************************************************************
+     * 15. JAMB ON-SCREEN CALCULATOR & UI UTILITIES
+     *************************************************************************/
+    let calcExpr = "";
+    function toggleCalculator() {
+      document.getElementById("jamb-calculator").classList.toggle("hidden");
+    }
+    function calcInput(val) {
+      calcExpr += val;
+      document.getElementById("calc-display").value = calcExpr;
+    }
+    function calcClear() {
+      calcExpr = "";
+      document.getElementById("calc-display").value = "0";
+    }
+    function calcSqrt() {
+      try {
+        const val = Function(`"use strict";return (${calcExpr || 0})`)();
+        calcExpr = String(Math.sqrt(val));
+        document.getElementById("calc-display").value = calcExpr;
+      } catch (e) { calcClear(); }
+    }
+    function calcPercent() {
+      try {
+        const val = Function(`"use strict";return (${calcExpr || 0})`)();
+        calcExpr = String(val / 100);
+        document.getElementById("calc-display").value = calcExpr;
+      } catch (e) { calcClear(); }
+    }
+    function calcEval() {
+      try {
+        if (!/^[0-9+\-*/.() ]*$/.test(calcExpr)) throw new Error("bad");
+        const val = Function(`"use strict";return (${calcExpr || 0})`)();
+        calcExpr = String(Number.isFinite(val) ? Number(val.toFixed(6)) : 0);
+        document.getElementById("calc-display").value = calcExpr;
+      } catch (e) {
+        document.getElementById("calc-display").value = "Error";
+        calcExpr = "";
+      }
+    }
+
+    function toggleCbtPaperTheme() {
+      state.cbtPaperTheme = !state.cbtPaperTheme;
+      document.getElementById("view-cbt-arena").classList.toggle("cbt-paper-mode", state.cbtPaperTheme);
+    }
+
+    function openModal(title, bodyHtml, actionsHtml) {
+      document.getElementById("modal-title").textContent = title;
+      document.getElementById("modal-body").innerHTML = bodyHtml;
+      document.getElementById("modal-actions").innerHTML = actionsHtml;
+      document.getElementById("custom-modal-backdrop").classList.remove("hidden");
+    }
+
+    function closeModal() {
+      document.getElementById("custom-modal-backdrop").classList.add("hidden");
+    }
+
+    function showToast(message, tone = "emerald") {
+      const container = document.getElementById("toast-container");
+      const colors = {
+        emerald: "border-emerald-500/40 bg-obsidian-900/95 text-emerald-300",
+        amber: "border-amber-500/40 bg-obsidian-900/95 text-amber-300",
+        rose: "border-rose-500/40 bg-obsidian-900/95 text-rose-300"
+      };
+      const el = document.createElement("div");
+      el.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-xl text-xs font-semibold flex items-center justify-between gap-3 transition-all ${colors[tone] || colors.emerald}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 3600);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+  </script>
+</body>
+</html>

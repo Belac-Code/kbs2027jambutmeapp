@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Question Bank & CBT Practice | KB's JAMB Services</title>
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📝%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+body{background:#07090c;font-family:Inter,sans-serif;color:#f3f4f6}
+.card{background:#10131a;border:1px solid rgba(255,255,255,.08);border-radius:1.25rem}
+.inp{padding:.6rem .8rem;border-radius:.7rem;background:#16181D;border:1px solid rgba(255,255,255,.15);color:#fff;font-size:.8rem;outline:none}
+.opt{display:flex;gap:.75rem;width:100%;text-align:left;padding:.8rem 1rem;border-radius:.9rem;border:1px solid rgba(255,255,255,.1);background:#14171f}
+.opt:hover{border-color:#10B981}.opt.sel{border-color:#10B981;background:rgba(16,185,129,.12)}
+.nv{width:2.2rem;height:2.2rem;border-radius:.5rem;font-size:.75rem;font-weight:700;border:1px solid rgba(255,255,255,.12);background:#14171f}
+.nv.ans{background:#059669;border-color:#059669}.nv.mk{background:#d97706;border-color:#d97706}.nv.cur{outline:2px solid #fff}
+.hide{display:none}
+</style>
+</head>
+<body>
+<!-- generators (kept in their own tag so they can be tested alone) -->
+<script src="bank.js"></script>
+
+
+<main id="app" class="max-w-6xl mx-auto p-4 space-y-5">
+<header class="flex flex-wrap items-center justify-between gap-3">
+  <div><h1 class="text-xl font-extrabold">📝 Question Bank <span class="text-emerald-400">& CBT Practice</span></h1>
+  <p class="text-xs text-gray-400" id="hello"></p>
+  <p class="text-xs text-emerald-400 font-semibold mt-0.5" id="utme-strip"></p></div>
+  <nav class="flex gap-2 text-xs">
+    <a href="dashboard.html" class="px-3 py-2 rounded-xl bg-white/5 border border-white/10">Study Dashboard</a>
+    <a href="https://www.tiktok.com/@printkaysdigitalenterprise" target="_blank" rel="noopener" class="px-3 py-2 rounded-xl bg-white/5 border border-white/10">▶ TikTok</a>
+    <button onclick="logout()" class="px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-rose-300">Log out</button>
+  </nav>
+</header>
+
+<!-- HUB -->
+<section id="v-hub" class="space-y-5">
+  <div class="grid md:grid-cols-2 gap-4">
+    <div class="card p-5 space-y-3">
+      <h2 class="font-bold">🎯 Full Mock — scored over 400</h2>
+      <p class="text-xs text-gray-400">Use of English (60) + any 3 subjects (40 each) • 180 questions • 2 hours</p>
+      <div id="elective-pick" class="flex flex-wrap gap-2"></div>
+      <button onclick="startMock()" class="px-5 py-2.5 rounded-xl bg-emerald-500 text-black font-extrabold text-sm">Start 400 Mock</button>
+    </div>
+    <div class="card p-5 space-y-3">
+      <h2 class="font-bold">⚡ 20-Question Drill</h2>
+      <p class="text-xs text-gray-400">One subject • 20 fresh random questions • 15 minutes • instant corrections</p>
+      <select id="drill-subject" class="inp w-full"></select>
+      <button onclick="startDrill()" class="px-5 py-2.5 rounded-xl bg-amber-400 text-black font-extrabold text-sm">Start Drill</button>
+    </div>
+  </div>
+
+  <div class="card p-5 space-y-3">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <h2 class="font-bold">Subjects <span id="total" class="text-xs text-emerald-400 font-normal"></span></h2>
+      <span class="text-[11px] text-gray-500">Tap a subject to drill it. Questions you have already seen are skipped until the bank runs out.</span>
+    </div>
+    <div id="subject-groups" class="space-y-4"></div>
+  </div>
+
+  <details class="card p-5" id="loader">
+    <summary class="font-bold cursor-pointer">⚙️ Load / update the question bank</summary>
+    <div class="mt-4 grid md:grid-cols-3 gap-4 text-xs">
+      <div class="space-y-2"><p class="font-bold text-emerald-300">1. Live past questions (ALOC API)</p>
+        <input id="tok" class="inp w-full" placeholder="ALOC AccessToken" type="password">
+        <button onclick="syncAll()" class="w-full py-2 rounded-lg bg-emerald-600 font-bold">Download to 300 per subject</button>
+        <p class="text-gray-500">Get a token at questions.aloc.com.ng. Pulls real JAMB past questions with answers into this browser so they work offline.</p></div>
+      <div class="space-y-2"><p class="font-bold text-amber-300">2. Built-in bank (offline)</p>
+        <button onclick="seedBank()" class="w-full py-2 rounded-lg bg-amber-500 text-black font-bold">Load / refresh built-in questions</button>
+        <p class="text-gray-500">Loads automatically on first visit: 17 subjects, with 300 unique calculation questions each for Maths, Physics and Chemistry. Safe to click again — it never creates duplicates.</p></div>
+      <div class="space-y-2"><p class="font-bold text-sky-300">3. Import your own (JSON)</p>
+        <input id="imp" type="file" accept=".json" class="text-gray-400 w-full">
+        <p class="text-gray-500">Format: [{"subject":"commerce","stem":"…","options":["A","B","C","D"],"answer":0,"explanation":"…"}]. Subject keys are listed below.</p></div>
+    </div>
+    <div id="prog" class="mt-3 text-xs text-gray-300 min-h-[1rem]"></div>
+    <p class="mt-2 text-[11px] text-gray-500" id="keys"></p>
+  </details>
+
+  <div class="card p-5"><h2 class="font-bold mb-2">Recent attempts</h2><div id="attempts" class="text-xs text-gray-400">None yet.</div></div>
+</section>
+
+<!-- EXAM -->
+<section id="v-exam" class="hide space-y-3">
+  <div class="card p-3 flex flex-wrap items-center justify-between gap-2">
+    <div id="tabs" class="flex gap-2 flex-wrap"></div>
+    <div class="flex items-center gap-3"><span id="timer" class="font-mono font-extrabold text-emerald-400 text-lg"></span>
+    <button onclick="confirmSubmit()" class="px-4 py-2 rounded-xl bg-rose-600 font-bold text-sm">Submit</button></div>
+  </div>
+  <div class="grid lg:grid-cols-[1fr_260px] gap-4">
+    <div class="card p-5 space-y-4">
+      <p class="text-xs text-gray-400" id="q-meta"></p>
+      <p id="q-stem" class="text-base font-semibold leading-relaxed whitespace-pre-line"></p>
+      <div id="q-opts" class="space-y-2"></div>
+      <div class="flex flex-wrap gap-2 pt-2">
+        <button onclick="go(-1)" class="px-4 py-2 rounded-xl bg-white/10 text-sm">← Prev (P)</button>
+        <button onclick="go(1)" class="px-4 py-2 rounded-xl bg-emerald-600 text-sm font-bold">Next (N) →</button>
+        <button onclick="toggleMark()" class="px-4 py-2 rounded-xl bg-amber-500/20 text-amber-300 text-sm">⚑ Review (M)</button>
+        <button onclick="reportQ()" class="px-4 py-2 rounded-xl bg-white/5 text-gray-400 text-sm ml-auto">Report</button>
+      </div>
+    </div>
+    <div class="card p-4 space-y-2">
+      <p class="text-xs font-bold">Questions <span class="text-gray-500 font-normal">• <span class="text-emerald-400">answered</span> • <span class="text-amber-400">review</span></span></p>
+      <div id="nav" class="flex flex-wrap gap-1.5 max-h-[60vh] overflow-auto"></div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULT -->
+<section id="v-res" class="hide space-y-4">
+  <div class="card p-6 text-center space-y-2">
+    <p class="text-xs text-gray-400" id="r-kind"></p>
+    <p class="text-5xl font-extrabold text-emerald-400" id="r-score"></p>
+    <p class="text-sm text-gray-300" id="r-sub"></p>
+    <div id="r-break" class="flex flex-wrap justify-center gap-2 pt-2"></div>
+    <div class="flex flex-wrap justify-center gap-2 pt-3 text-xs">
+      <button onclick="show('hub')" class="px-4 py-2 rounded-xl bg-emerald-500 text-black font-bold">Try a fresh set</button>
+      <a id="r-wa" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-white/10">Share on WhatsApp</a>
+      <a href="https://www.google.com/search?q=Printkay%27s+Digital+Enterprise+reviews" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-white text-black font-bold">★ Rate us on Google</a>
+      <a href="https://www.tiktok.com/@printkaysdigitalenterprise" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-white/10">▶ Follow on TikTok</a>
+    </div>
+  </div>
+  <div class="card p-5 space-y-3"><div class="flex justify-between"><h2 class="font-bold">Corrections</h2>
+    <label class="text-xs text-gray-400"><input type="checkbox" id="only-wrong" onchange="renderCorrections()"> Only show what I missed</label></div>
+    <div id="corr" class="space-y-3"></div></div>
+</section>
+</main>
+
+<script>
+const S=JSON.parse(localStorage.getItem('kb_jamb_2027_session')||'null');
+if(!S)location.replace('login.html');
+const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function logout(){localStorage.removeItem('kb_jamb_2027_session');location.replace('login.html')}
+const ACCT=(JSON.parse(localStorage.getItem('kb_jamb_2027_accounts')||'{}')[S&&S.email])||{};
+{const d=Math.max(0,Math.ceil((new Date('2027-03-15T00:00:00')-Date.now())/864e5));$('utme-strip').textContent=`⏳ ${d} days to the 2027 UTME (starts 15 Mar 2027 — confirm on jamb.gov.ng)`}
+$('hello').textContent='Signed in as '+(S&&S.role==='admin'?'Administrator':ACCT.name||(S&&S.email));
+const ATT='kb_qbank_attempts:'+(S&&S.email), TOKEN='kb_qbank_token', TARGET=300;
+
+let counts={};
+async function refresh(){
+  counts=await DB.counts().catch(()=>({}));let tot=0;
+  $('subject-groups').innerHTML=['Science','Art','Others'].map(g=>`<div><p class="text-[11px] uppercase tracking-wider text-gray-500 mb-2">${g}</p><div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2">${SUBJECTS.filter(s=>s[2]===g).map(([k,l])=>{const n=counts[k]||0;tot+=n;const pct=Math.min(100,n/TARGET*100);
+    return `<button onclick="startDrill('${k}')" class="text-left p-3 rounded-xl bg-white/5 border border-white/10 hover:border-emerald-500 ${n?'':'opacity-60'}"><p class="text-xs font-semibold">${esc(l)}</p><p class="text-[11px] text-gray-400">${n} / ${TARGET}</p><div class="h-1 mt-1 bg-white/10 rounded"><div class="h-1 rounded bg-emerald-500" style="width:${pct}%"></div></div></button>`}).join('')}</div></div>`).join('');
+  $('total').textContent='• '+tot.toLocaleString()+' questions stored';
+  $('drill-subject').innerHTML=SUBJECTS.filter(s=>counts[s[0]]).map(s=>`<option value="${s[0]}">${esc(s[1])} (${counts[s[0]]})</option>`).join('')||'<option value="">Load questions first</option>';
+}
+function initPick(){
+  $('elective-pick').innerHTML=SUBJECTS.filter(s=>s[0]!=='english').map(([k,l])=>`<label class="text-[11px] px-2 py-1 rounded-lg bg-white/5 border border-white/10"><input type="checkbox" value="${k}" class="mr-1 el">${esc(l)}</label>`).join('');
+  document.querySelectorAll('.el').forEach(c=>c.onchange=()=>{const on=[...document.querySelectorAll('.el:checked')];if(on.length>3){c.checked=false;toast('Pick exactly 3 subjects.')}});
+  $('keys').textContent='Subject keys for import: '+SUBJECTS.map(s=>s[0]).join(', ');
+  $('tok').value=localStorage.getItem(TOKEN)||'';
+}
+function toast(m){$('prog').textContent=m;if(!$('loader').open&&$('v-hub').classList.contains('hide')===false)alert(m)}
+
+/* --- loaders --- */
+async function genAll(){
+  for(const k of Object.keys(GEN)){
+    const have=new Set((await DB.by(k)).map(q=>q.id)),add=[];let tries=0;
+    while(have.size+add.length<TARGET&&tries++<4000){const q=pick(GEN[k])(),r=qNorm(k,q,'generated');if(!have.has(r.id)&&!add.some(x=>x.id===r.id))add.push(r)}
+    await DB.add(add);$('prog').textContent=`${LBL[k]}: +${add.length} generated`;
+  }
+  await refresh();$('prog').textContent='Generated Maths, Physics and Chemistry banks.';
+}
+async function seedBank(){
+  $('prog').textContent='Loading built-in questions…';
+  try{
+    const items=TABLES.flatMap(buildTable).map(q=>qNorm(q.subject,q,'builtin'));
+    await DB.add(items);await genAll();
+    localStorage.setItem('kb_qbank_seed','v2');await refresh();
+    const t=Object.values(counts).reduce((a,b)=>a+b,0);
+    $('prog').textContent=`Built-in bank ready: ${t.toLocaleString()} unique questions stored.`;
+  }catch(e){$('prog').textContent='Could not open browser storage (private mode?). Try a normal window.'}
+}
+let syncing=false;
+async function syncAll(){
+  const token=$('tok').value.trim();if(!token)return($('prog').textContent='Paste your ALOC AccessToken first.');
+  if(syncing)return;syncing=true;localStorage.setItem(TOKEN,token);
+  try{for(const [k,l,,ak] of SUBJECTS){if(!ak)continue;
+    const have=new Set((await DB.by(k)).map(q=>q.id));let dry=0,calls=0,failed=false;
+    while(have.size<TARGET&&dry<4&&calls++<60){
+      let data;try{const r=await fetch(`https://questions.aloc.com.ng/api/v2/m?subject=${ak}`,{headers:{AccessToken:token,Accept:'application/json'}});
+        if(!r.ok)throw new Error(r.status);data=(await r.json()).data}catch(e){$('prog').textContent=`${l}: API error (${e.message}). Check token / connection.`;failed=true;break}
+      const add=[];(Array.isArray(data)?data:[]).forEach(it=>{const o=it.option||{},opts=['a','b','c','d'].map(x=>clean(o[x])),ans='abcd'.indexOf(String(it.answer||'').toLowerCase()),stem=clean(it.question);
+        if(!stem||ans<0||opts.some(x=>!x))return;const r=qNorm(k,{stem,options:opts,answer:ans,explanation:clean(it.solution)},'aloc');if(!have.has(r.id)){have.add(r.id);add.push(r)}});
+      dry=add.length?0:dry+1;await DB.add(add);$('prog').textContent=`${l}: ${have.size}/${TARGET}`;await new Promise(r=>setTimeout(r,350));
+    }
+    if(failed)break;await refresh();
+  }$('prog').textContent+=' — sync finished.'}finally{syncing=false;refresh()}
+}
+$('imp').onchange=async e=>{try{const arr=JSON.parse(await e.target.files[0].text());
+  const ok=arr.filter(q=>LBL[q.subject]&&q.stem&&Array.isArray(q.options)&&q.options.length>=2&&q.answer>=0&&q.answer<q.options.length).map(q=>qNorm(q.subject,q,'import'));
+  await DB.add(ok);$('prog').textContent=`Imported ${ok.length} of ${arr.length} questions.`;refresh()}catch(err){$('prog').textContent='Import failed: invalid JSON file.'}e.target.value=''};
+
+/* --- exam engine --- */
+let X=null,tick=null;
+function show(v){['hub','exam','res'].forEach(x=>$('v-'+x).classList.toggle('hide',x!==v));if(v==='hub')refresh();scrollTo(0,0)}
+async function build(kind,plan){
+  const SEEN='kb_qbank_seen:'+S.email,seen=JSON.parse(localStorage.getItem(SEEN)||'{}'),subs=[];
+  for(const [k,n] of plan){
+    const all=shuffle(await DB.by(k));
+    if(!all.length)return alert(`No questions for ${LBL[k]} yet. Open "Load / update the question bank" first.`),null;
+    const done=new Set(seen[k]||[]);let fresh=all.filter(q=>!done.has(q.id));
+    if(fresh.length<n){seen[k]=[];fresh=[...fresh,...all.filter(q=>done.has(q.id))]}   // bank exhausted: start a new cycle
+    const chosen=fresh.slice(0,n);seen[k]=[...(seen[k]||[]),...chosen.map(q=>q.id)].slice(-3000);subs.push({k,qs:chosen});
+  }
+  try{localStorage.setItem(SEEN,JSON.stringify(seen))}catch(e){}
+  X={kind,subs,flat:subs.flatMap(s=>s.qs.map(q=>({...q,sk:s.k}))),ans:{},mark:new Set(),cur:0,end:Date.now()+(kind==='mock'?7200:900)*1000};
+  $('tabs').innerHTML=subs.map(s=>`<button onclick="jump('${s.k}')" class="px-3 py-1.5 rounded-lg bg-white/10 text-xs font-semibold">${esc(LBL[s.k])}</button>`).join('');
+  clearInterval(tick);tick=setInterval(timer,500);timer();show('exam');draw();
+}
+const startMock=()=>{const el=[...document.querySelectorAll('.el:checked')].map(c=>c.value);if(el.length!==3)return alert('Pick exactly 3 subjects with English.');build('mock',[['english',60],...el.map(k=>[k,40])])};
+const startDrill=k=>{k=k||$('drill-subject').value;if(!k)return alert('Load questions first.');build('drill',[[k,20]])};
+function timer(){const s=Math.max(0,Math.round((X.end-Date.now())/1000));$('timer').textContent=`${String(Math.floor(s/3600)).padStart(2,'0')}:${String(Math.floor(s%3600/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+  $('timer').className='font-mono font-extrabold text-lg '+(s<300?'text-rose-400':'text-emerald-400');if(s===0){clearInterval(tick);finish()}}
+function draw(){
+  const q=X.flat[X.cur];$('q-meta').textContent=`${LBL[q.sk]} • Question ${X.cur+1} of ${X.flat.length}`;$('q-stem').textContent=q.stem;
+  $('q-opts').innerHTML=q.options.map((o,i)=>`<button class="opt ${X.ans[X.cur]===i?'sel':''}" onclick="pickOpt(${i})"><b class="text-emerald-400">${'ABCD'[i]}</b><span>${esc(o)}</span></button>`).join('');
+  $('nav').innerHTML=X.flat.map((_,i)=>`<button class="nv ${X.ans[i]!==undefined?'ans':''} ${X.mark.has(i)?'mk':''} ${i===X.cur?'cur':''}" onclick="X.cur=${i};draw()">${i+1}</button>`).join('');
+}
+function pickOpt(i){X.ans[X.cur]=i;draw()}
+function go(d){X.cur=Math.min(X.flat.length-1,Math.max(0,X.cur+d));draw()}
+function jump(k){X.cur=X.flat.findIndex(q=>q.sk===k);draw()}
+function toggleMark(){X.mark.has(X.cur)?X.mark.delete(X.cur):X.mark.add(X.cur);draw()}
+function reportQ(){const q=X.flat[X.cur],r=JSON.parse(localStorage.getItem('kb_qbank_reports')||'[]');r.push({id:q.id,at:new Date().toISOString()});localStorage.setItem('kb_qbank_reports',JSON.stringify(r.slice(-200)));alert('Thanks — question reported for review.')}
+function confirmSubmit(){const un=X.flat.length-Object.keys(X.ans).length;if(confirm(un?`You have ${un} unanswered question(s). Submit now?`:'Submit your answers?'))finish()}
+document.addEventListener('keydown',e=>{if(!X||$('v-exam').classList.contains('hide')||e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;
+  const k=e.key.toLowerCase(),i='abcd'.indexOf(k);if(i>-1&&i<X.flat[X.cur].options.length)pickOpt(i);else if(k==='n')go(1);else if(k==='p')go(-1);else if(k==='m')toggleMark()});
+window.addEventListener('beforeunload',e=>{if(X&&!$('v-exam').classList.contains('hide')){e.preventDefault();e.returnValue=''}});
+
+function finish(){
+  clearInterval(tick);const br=X.subs.map(s=>{const idx=X.flat.map((q,i)=>q.sk===s.k?i:-1).filter(i=>i>-1),c=idx.filter(i=>X.ans[i]===X.flat[i].answer).length;
+    return{k:s.k,c,n:idx.length,pts:idx.length?Math.round(c/idx.length*100):0}});
+  const total=br.reduce((a,b)=>a+b.pts,0),right=br.reduce((a,b)=>a+b.c,0);X.res={br,total,right};
+  const mock=X.kind==='mock';$('r-kind').textContent=mock?'FULL MOCK • SCORE OVER 400':'20-QUESTION DRILL';
+  $('r-score').textContent=mock?`${total} / 400`:`${right} / ${X.flat.length}`;
+  $('r-sub').textContent=`${right} of ${X.flat.length} correct`+(mock&&X.flat.length<180?' (some subjects had fewer questions; each subject is still scaled to 100)':'');
+  $('r-break').innerHTML=br.map(b=>`<span class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs">${esc(LBL[b.k])}: <b class="text-emerald-400">${mock?b.pts+'/100':b.c+'/'+b.n}</b></span>`).join('');
+  $('r-wa').href='https://wa.me/?text='+encodeURIComponent(`I scored ${mock?total+'/400':right+'/'+X.flat.length} on KB's JAMB CBT practice. Try it!`);
+  const a=JSON.parse(localStorage.getItem(ATT)||'[]');a.unshift({at:new Date().toLocaleString(),kind:X.kind,label:mock?total+'/400':right+'/'+X.flat.length,subs:br.map(b=>LBL[b.k]).join(', ')});
+  try{localStorage.setItem(ATT,JSON.stringify(a.slice(0,30)))}catch(e){}
+  $('only-wrong').checked=false;renderCorrections();show('res');
+}
+function renderCorrections(){
+  const only=$('only-wrong').checked;
+  $('corr').innerHTML=X.flat.map((q,i)=>{const u=X.ans[i],ok=u===q.answer;if(only&&ok)return'';
+    return `<div class="p-4 rounded-xl border ${ok?'border-emerald-500/30 bg-emerald-500/5':'border-rose-500/30 bg-rose-500/5'} text-sm space-y-1"><p class="text-[11px] text-gray-500">${i+1}. ${esc(LBL[q.sk])}</p><p class="font-semibold whitespace-pre-line">${esc(q.stem)}</p>
+    <p class="text-xs">Your answer: <b>${u===undefined?'— skipped':'ABCD'[u]+'. '+esc(q.options[u])}</b></p><p class="text-xs text-emerald-300">Correct: <b>${'ABCD'[q.answer]}. ${esc(q.options[q.answer])}</b></p>${q.explanation?`<p class="text-xs text-gray-400">${esc(q.explanation)}</p>`:''}</div>`}).join('')||'<p class="text-sm text-emerald-300">Perfect — nothing missed!</p>';
+}
+(function init(){
+  if(!S)return;initPick();refresh().then(()=>{if(localStorage.getItem('kb_qbank_seed')!=='v2')seedBank()});
+  const a=JSON.parse(localStorage.getItem(ATT)||'[]');
+  if(a.length)$('attempts').innerHTML=a.slice(0,8).map(x=>`<p class="py-1 border-b border-white/5">${esc(x.at)} • <b class="text-white">${esc(x.label)}</b> • ${esc(x.kind)} • ${esc(x.subs)}</p>`).join('');
+})();
+</script>
+</body>
+</html>

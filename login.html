@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign in | 2027 UTME CBT • KB's JAMB Services × PrintKay's Tech</title>
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎓%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+body{background:radial-gradient(circle at 20% 10%,#0b2a22 0,#050505 45%);font-family:Inter,sans-serif;color:#f3f4f6}
+.card{background:linear-gradient(145deg,rgba(20,22,29,.9),rgba(11,12,16,.95));border:1px solid rgba(255,255,255,.09);box-shadow:0 20px 50px -10px #000}
+.inp{width:100%;padding:.75rem 1rem;border-radius:.75rem;background:#16181D;border:1px solid rgba(255,255,255,.15);color:#fff;font-size:.875rem;outline:none}
+.inp:focus{border-color:#10B981}
+</style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+<main class="w-full max-w-md space-y-4">
+  <div class="text-center space-y-1">
+    <div class="text-4xl">🎓</div>
+    <h1 class="text-2xl font-extrabold">UTME <span class="text-emerald-400">2027</span> CBT</h1>
+    <p id="utme-strip" class="text-xs text-emerald-400 font-semibold"></p>
+    <p class="text-xs text-gray-400"><span class="text-amber-400 font-semibold">KB's JAMB Services</span> × <span class="text-emerald-400 font-semibold">PrintKay's Tech</span></p>
+  </div>
+
+  <div class="card rounded-3xl p-6 space-y-5">
+    <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-black/40" role="tablist">
+      <button id="tab-student" onclick="setRole('student')" class="py-2 rounded-lg text-sm font-bold">Student</button>
+      <button id="tab-admin" onclick="setRole('admin')" class="py-2 rounded-lg text-sm font-bold">Admin</button>
+    </div>
+
+    <form id="auth-form" class="space-y-3" onsubmit="submitAuth(event)" novalidate>
+      <div id="name-wrap" class="space-y-1">
+        <label class="text-xs font-bold uppercase text-gray-300" for="f-name">Full name</label>
+        <input id="f-name" class="inp" autocomplete="name" placeholder="e.g. OKAFOR CHINEDU DAVID">
+      </div>
+      <div class="space-y-1">
+        <label class="text-xs font-bold uppercase text-gray-300" for="f-email">Email</label>
+        <input id="f-email" type="email" class="inp" autocomplete="email" placeholder="you@example.com">
+      </div>
+      <div class="space-y-1">
+        <label class="text-xs font-bold uppercase text-gray-300" for="f-pass">Password</label>
+        <input id="f-pass" type="password" class="inp" autocomplete="current-password" placeholder="At least 6 characters">
+      </div>
+      <p id="msg" class="text-xs text-rose-400 min-h-[1rem]" role="alert"></p>
+      <button id="submit-btn" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-600 text-black font-extrabold text-sm shadow-lg shadow-emerald-500/25">Sign in</button>
+    </form>
+
+    <p id="switch-wrap" class="text-center text-xs text-gray-400">
+      <span id="switch-text">New here?</span>
+      <button id="switch-btn" onclick="toggleMode()" class="text-emerald-400 font-bold underline">Create an account</button>
+    </p>
+    <p id="admin-hint" class="hidden text-center text-[11px] text-amber-300/80 bg-amber-500/10 border border-amber-500/20 rounded-xl py-2">Demo admin: admin@gmail.com / 123456</p>
+  </div>
+
+  <div class="flex flex-wrap justify-center gap-3 text-xs">
+    <a href="index.html" class="px-4 py-2 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 font-semibold">← Home</a>
+    <a href="https://www.tiktok.com/@printkaysdigitalenterprise" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 font-semibold">▶ Follow us on TikTok</a>
+    <a href="https://wa.me/2349020730693" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 font-semibold text-emerald-300">WhatsApp 09020730693</a>
+  </div>
+</main>
+
+<script>
+const K = { ACCTS: "kb_jamb_2027_accounts", SESSION: "kb_jamb_2027_session" };
+const ADMIN = { email: "admin@gmail.com", pass: "123456" };   // client-side demo credentials
+const SHOW_ADMIN_HINT = true;
+let role = "student", mode = "signin";
+
+const $ = id => document.getElementById(id);
+const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
+async function hash(s) {
+  const t = "kb2027:" + s;
+  try {
+    const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t));
+    return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("");
+  } catch (e) { let h = 5381; for (const c of t) h = ((h * 33) ^ c.charCodeAt(0)) >>> 0; return "x" + h; }
+}
+
+function render() {
+  const admin = role === "admin", signup = mode === "signup" && !admin;
+  $("tab-student").className = "py-2 rounded-lg text-sm font-bold " + (!admin ? "bg-emerald-500 text-black" : "text-gray-300");
+  $("tab-admin").className = "py-2 rounded-lg text-sm font-bold " + (admin ? "bg-purple-500 text-white" : "text-gray-300");
+  $("name-wrap").classList.toggle("hidden", !signup);
+  $("switch-wrap").classList.toggle("hidden", admin);
+  $("admin-hint").classList.toggle("hidden", !(admin && SHOW_ADMIN_HINT));
+  $("submit-btn").textContent = admin ? "Enter admin panel" : signup ? "Create account" : "Sign in";
+  $("switch-text").textContent = signup ? "Already registered?" : "New here?";
+  $("switch-btn").textContent = signup ? "Sign in" : "Create an account";
+  $("f-pass").autocomplete = signup ? "new-password" : "current-password";
+  $("msg").textContent = "";
+}
+function setRole(r) { role = r; render(); }
+function toggleMode() { mode = mode === "signin" ? "signup" : "signin"; render(); }
+const fail = t => { $("msg").textContent = t; };
+
+async function submitAuth(e) {
+  e.preventDefault();
+  const email = $("f-email").value.trim().toLowerCase(), pass = $("f-pass").value;
+  if (!/^\S+@\S+\.\S+$/.test(email)) return fail("Enter a valid email address.");
+  if (!pass) return fail("Enter your password.");
+
+  if (role === "admin") {
+    if (email !== ADMIN.email || pass !== ADMIN.pass) return fail("Invalid admin credentials.");
+    localStorage.setItem(K.SESSION, JSON.stringify({ email, role: "admin", name: "Administrator" }));
+    return location.replace("dashboard.html#admin");
+  }
+
+  const accts = read(K.ACCTS, {});
+  if (mode === "signup") {
+    const name = $("f-name").value.trim().replace(/\s+/g, " ").toUpperCase();
+    if (name.length < 2) return fail("Please enter your name.");
+    if (pass.length < 6) return fail("Password must be at least 6 characters.");
+    if (email === ADMIN.email) return fail("That email is reserved.");
+    if (accts[email]) return fail("An account with this email already exists. Sign in instead.");
+    accts[email] = {
+      name, email, passHash: await hash(pass),
+      course: "", createdAt: Date.now()
+    };
+    try { localStorage.setItem(K.ACCTS, JSON.stringify(accts)); }
+    catch (err) { return fail("Browser storage is full or blocked. Free some space and retry."); }
+  } else {
+    const a = accts[email];
+    if (!a || a.passHash !== await hash(pass)) return fail("Incorrect email or password.");
+  }
+  localStorage.setItem(K.SESSION, JSON.stringify({ email, role: "student" }));
+  location.replace("dashboard.html");
+}
+
+(function init() {
+  const d = Math.max(0, Math.ceil((new Date('2027-03-15T00:00:00') - Date.now()) / 864e5));
+  $('utme-strip').textContent = '⏳ ' + d + ' days to the 2027 UTME (starts 15 Mar 2027)';
+  const s = read(K.SESSION, null);
+  if (s && s.email) return location.replace("dashboard.html" + (s.role === "admin" ? "#admin" : ""));
+  if (location.hash === "#admin") role = "admin";
+  render();
+})();
+</script>
+</body>
+</html>
