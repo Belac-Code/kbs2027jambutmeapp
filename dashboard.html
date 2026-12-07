@@ -1660,7 +1660,7 @@
     const jread = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
     const SESSION = jread(KEY_SESSION, null);
     const AUTH_OK = !!(SESSION && SESSION.email);
-    if (!AUTH_OK) { location.replace("login.html"); }
+    if (!AUTH_OK) { location.replace("index.html"); }
     const SESSION_ROLE = AUTH_OK ? SESSION.role : null;
     if (AUTH_OK) {
       STORAGE_KEYS.HISTORY = HIST_BASE + ":" + SESSION.email;
@@ -1668,9 +1668,9 @@
       const acct = jread(KEY_ACCTS, {})[SESSION.email];
       if (SESSION_ROLE === "admin") state.user = { ...state.user, name: "ADMINISTRATOR", email: SESSION.email, regNo: SESSION.email };
       else if (acct) state.user = { name: acct.name, regNo: acct.email, email: acct.email, course: acct.course || "", passport: acct.passport || "https://placehold.co/160x190/10B981/FFFFFF?text=PASSPORT" };
-      else { localStorage.removeItem(KEY_SESSION); location.replace("login.html"); }
+      else { localStorage.removeItem(KEY_SESSION); location.replace("index.html"); }
     }
-    function logout() { localStorage.removeItem(KEY_SESSION); location.replace("login.html"); }
+    function logout() { localStorage.removeItem(KEY_SESSION); location.replace("index.html"); }
     function syncAccount() {
       if (SESSION_ROLE === "admin") return;
       const a = jread(KEY_ACCTS, {});
